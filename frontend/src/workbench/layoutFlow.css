@@ -1,0 +1,86 @@
+.context-workbench .context-content {height:auto; min-height:calc(100vh - 148px); overflow:visible}
+.context-workbench .page-frame {display:block; height:auto; min-width:0}
+.context-workbench .page-fixed:not(:empty) {margin-bottom:12px}
+.context-workbench .wb-panel {height:auto; min-width:0}
+.context-workbench .simulation-page .account-tab-body {height:auto;overflow:visible}
+.context-workbench[data-layout=list] :is(.page-scroll,.wb-table-scroll,.plans-table-wrap) {
+  max-height:calc(100vh - 240px); overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable;
+  scrollbar-width:auto; scrollbar-color:var(--text-3) var(--surface-2);
+}
+.context-workbench[data-layout=list] .mp-scroll {max-height:480px;min-height:300px}
+.context-workbench :is(.wb-table,.plans-table,.mp-table) th {position:sticky;top:0;z-index:2;background:var(--surface-3)}
+.context-workbench :is(.market-chart,.price-canvas,.account-equity svg,.mood-box svg[role=img]) {min-height:260px}
+.context-workbench .monitor-table :is(tr,td,th) {height:40px}
+.context-workbench .system-monitor .reason-list>li {min-height:36px}
+.context-workbench .review-chart .price-canvas {height:300px}
+.context-workbench .summary-sections {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+@media(min-width:1100px) {
+ .context-workbench .monitor-grid {grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .context-workbench .monitor-grid .monitor-card {grid-column:auto}
+ .context-workbench .monitor-grid .trade-card {grid-column:1/-1}
+}
+@media(max-width:900px) {
+ .context-workbench .context-content {height:auto;min-height:0;overflow:visible}
+ .context-workbench[data-layout=list] :is(.page-scroll,.wb-table-scroll,.plans-table-wrap) {max-height:480px}
+}
+
+.context-workbench .overview-dashboard+.session-history {margin:16px 0 0}
+.context-workbench .overview-dashboard .summary-card {padding:12px}
+.context-workbench .overview-dashboard .equity-strip>div {display:flex;align-items:baseline;gap:12px}
+.context-workbench .overview-dashboard .equity-strip strong {margin:0}
+.context-workbench .overview-dashboard .overview-positions {gap:8px}
+.context-workbench .overview-dashboard .summary-title {margin-bottom:8px}
+.context-workbench .system-monitor {min-height:0;margin:0}
+@media(min-width:1100px) {
+ .context-workbench .monitor-grid[data-system-view=executions] .trade-card {grid-column:auto}
+ .context-workbench .monitor-grid[data-system-view=collection] .collection-card {grid-column:2;grid-row:1/3}
+ .context-workbench .monitor-grid[data-system-view=collection] .check-card {grid-column:1}
+}
+.context-workbench .review-pick-reasons {margin:0 0 8px;color:var(--text-2);font-size:13px}
+.context-workbench .plans-footer {flex-wrap:wrap}
+.context-workbench .plans-footer .wb-pager {margin-inline:0;max-width:100%;min-width:0}
+.context-workbench .strategy-workflow .research-heading {margin-top:0;margin-bottom:8px}
+.context-workbench .strategy-workflow .strategy-rule {padding-block:6px}
+@media(min-height:1000px) and (min-width:1100px) {
+ .context-workbench .review-chart .price-canvas {height:390px}
+ .context-workbench .monitor-grid[data-system-view=executions] .trade-card {grid-column:1/-1}
+ .context-workbench .monitor-grid[data-system-view=executions] .check-card {grid-column:1/-1}
+}
+.context-workbench .market-session-strip {margin:8px 0 0;padding:8px 12px}
+.context-workbench .market-session-strip>summary {min-height:32px;line-height:32px}
+.context-workbench .strategy-flow {align-items:start}
+.context-workbench .strategy-step .strategy-rule {display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:36px;margin:0;padding:6px 0;border:0;border-top:1px solid var(--line-soft);border-radius:0;background:transparent}
+.context-workbench .strategy-step .strategy-rule>strong {text-align:right;color:var(--text);font-size:13px;font-weight:600}
+.context-workbench .strategy-step .strategy-rule>span {flex:none;color:var(--text-2);font-size:12px}
+.context-workbench .strategy-step .help-tip {align-self:start;justify-self:start;margin:0}
+.context-workbench .data-optional-list>.paged-records {display:flex;flex-wrap:wrap;gap:8px;min-width:0;width:100%}
+.mp-context-notes {display:grid;gap:8px}
+@media(min-width:1100px) {
+ .context-workbench[data-page=sector] .mp-context-notes {grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start}
+}
+.context-workbench .strategy-audit-strip {padding:8px 12px;margin:0}
+.strategy-audit-strip summary {cursor:pointer;line-height:32px}
+.strategy-audit-strip summary small {color:var(--text-2);margin-left:8px}
+.strategy-audit-strip ul {list-style:none;margin:8px 0 0;padding:0}
+.strategy-audit-strip li {display:flex;align-items:center;gap:16px;min-height:36px;padding:4px 0;border-top:1px solid var(--line-soft)}
+.strategy-audit-strip li span,.strategy-audit-strip li small {color:var(--text-2)}
+.strategy-checks {display:grid;gap:8px}
+@media(min-width:1000px) {
+ .context-workbench .strategy-checks:has(.strategy-audit-strip:not([open])) {display:flex;align-items:center;justify-content:space-between;gap:16px}
+}
+
+/* The four-column history summaries fit on a handset without the wide ledger table minimum. */
+@media(max-width:700px) {
+  .context-workbench .session-history .history-figures .wb-table {width:100%;min-width:0;table-layout:fixed}
+  .context-workbench .session-history .history-figures :is(td,th) {padding-inline:4px}
+}
+
+.context-workbench .mobile-nav-toggle {display:none}
+@media (max-width:600px) {
+  .context-workbench .wb-sidebar {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;height:auto}
+  .context-workbench .wb-sidebar .wb-brand {margin:0}
+  .context-workbench .mobile-nav-toggle {display:inline-flex;gap:8px;align-items:center}
+  .context-workbench .wb-sidebar .wb-topnav {display:none}
+  .context-workbench .wb-sidebar .wb-topnav.mobile-open {display:grid;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow:visible}
+  .context-workbench .wb-topnav.mobile-open .wb-nav {min-width:0;width:100%;white-space:normal}
+}

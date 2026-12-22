@@ -1,0 +1,162 @@
+/* Auction navigation stays in the document flow, even when the morning has a supplement. */
+.market-panel[data-panel="auction"] {
+  min-width:0;
+  grid-template-columns:minmax(0,1fr);
+  container:auction / inline-size;
+}
+.market-panel[data-panel="auction"] > * {min-width:0}
+.context-workbench .market-panel .auction-nav {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:stretch;
+  gap:8px 16px;
+  padding:12px;
+  overflow:visible;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--corner);
+  box-shadow:var(--card-shadow);
+}
+.auction-home {grid-row:1/3;display:grid;gap:8px;--ink:var(--accent);--wash:var(--accent-soft)}
+.auction-group {
+  --ink:var(--info);--wash:var(--info-soft);
+  display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:center;
+}
+.auction-group[data-session="close"] {--ink:var(--violet);--wash:var(--violet-soft)}
+.auction-session {
+  display:grid;align-content:center;gap:2px;
+  padding-left:8px;border-left:3px solid var(--ink);
+  color:var(--ink);font-size:13px;font-weight:650;line-height:1.2;
+}
+.auction-session time {font-size:12px;color:var(--text-2);font-weight:500}
+.auction-choices {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.auction-group[data-session="close"] .auction-choices {grid-template-columns:repeat(4,minmax(0,1fr))}
+.context-workbench .market-panel .auction-nav button {
+  padding:5px 8px;display:flex;align-items:center;justify-content:center;gap:8px;
+  min-width:0;color:var(--text);background:var(--surface-2);border-color:var(--line-soft);
+  white-space:nowrap;border-radius:7px;font-weight:500;
+}
+.context-workbench .market-panel .auction-nav .auction-home button {min-width:90px}
+.context-workbench .market-panel .auction-nav button:hover {
+  border-color:color-mix(in srgb,var(--ink) 50%,transparent);background:var(--wash);
+}
+.context-workbench .market-panel .auction-nav button.selected {
+  color:var(--ink);background:var(--wash);border-color:var(--ink);
+  box-shadow:inset 0 -2px var(--ink);font-weight:700;
+}
+.context-workbench .market-panel .auction-nav button small {
+  color:var(--ink);background:var(--wash);font-size:12px;border:0;
+  border-radius:6px;padding:1px 5px;font-weight:600;
+}
+.context-workbench .market-panel .auction-nav button.selected small {background:var(--surface)}
+[data-panel="auction"] .mp-toolrow h3,.auction-preview-title h3 {display:flex;align-items:center;gap:8px;font-size:15px;font-weight:650}
+.auction-preview-title {
+  display:flex;align-items:center;justify-content:space-between;
+  padding:4px 12px;background:var(--surface-2);
+}
+.auction-preview-title button {border:0;background:transparent;color:var(--info);font:inherit;font-size:13px}
+[data-panel="auction"] .mp-summary-table .mp-table :is(td,th):not(:first-child) {text-align:right}
+[data-panel="auction"] .mp-rank-row .mp-sector-link {justify-self:start}
+[data-panel="auction"] .mp-scroll {min-height:0}
+[data-panel="auction"] .mp-table-section[data-section] {grid-column:1 / -1; width:100%}
+[data-panel="auction"] .auction-rank-value i {display:none}
+@container auction (min-width:781px) {
+  [data-panel="auction"] .mp-scroll .ranked-auction {table-layout:fixed}
+  [data-panel="auction"] .ranked-auction thead th.mp-index {width:52px}
+  [data-panel="auction"] .ranked-auction thead th:nth-child(2) {width:20%}
+  [data-panel="auction"] .ranked-auction thead th.auction-primary {width:28%}
+  [data-panel="auction"] .mp-scroll .mp-stock {align-items:center;gap:12px}
+  [data-panel="auction"] .mp-scroll .mp-stock small {font-variant-numeric:tabular-nums}
+  [data-panel="auction"] .auction-rank-value {
+    display:grid;align-items:center;grid-template-columns:minmax(32px,1fr) minmax(86px,auto);gap:12px;
+    --bar-ink:var(--section-color);
+  }
+  [data-panel="auction"] .auction-rank-value.rank-up {--bar-ink:var(--up)}
+  [data-panel="auction"] .auction-rank-value.rank-down {--bar-ink:var(--down)}
+  [data-panel="auction"] .auction-rank-value i {
+    display:block;background:var(--line-soft);height:6px;border-radius:3px;overflow:hidden;
+  }
+  [data-panel="auction"] .auction-rank-value b {display:block;height:100%;border-radius:inherit;background:var(--bar-ink)}
+}
+[data-panel="auction"] .mp-scroll tbody tr {cursor:pointer}
+[data-panel="auction"] .mp-toolrow h3 {flex-wrap:wrap}
+[data-panel="auction"] .mp-toolrow input {margin-left:auto}
+[data-panel="auction"] .mp-table td.auction-primary {font-weight:700}
+.context-workbench [data-panel="auction"] .mp-table thead th.auction-primary {
+  box-shadow:inset 0 -2px var(--section-color);
+}
+.context-workbench [data-panel="auction"] .mp-table thead th:is(.auction-primary,[aria-sort]) button {color:var(--section-color);font-weight:700}
+[data-panel="auction"]:has([data-session="close"] .selected) {--section-color:var(--violet);--section-soft:var(--violet-soft)}
+.auction-short {display:none}
+
+@container auction (max-width:940px) {
+  .context-workbench .market-panel .auction-nav {gap:8px;padding:8px}
+  .auction-choices {gap:4px}
+  .context-workbench .market-panel .auction-nav button {padding:4px;gap:4px;font-size:13px}
+  .context-workbench .market-panel .auction-nav .auction-home button {min-width:72px}
+}
+@container auction (max-width:780px) {
+  .context-workbench .market-panel .auction-nav {grid-template-columns:minmax(0,1fr)}
+  .auction-home {grid-row:auto;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+  .auction-group {grid-template-columns:62px minmax(0,1fr)}
+  .auction-session {padding-left:5px}
+  .auction-choices {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .context-workbench [data-panel="auction"] .mp-table :is(td,th) {padding:0 6px}
+  .auction-long {display:none}
+  .auction-short {display:inline}
+  [data-panel="auction"] .mp-stock {flex-direction:column;gap:1px;align-items:start;justify-content:center}
+  [data-panel="auction"] .mp-heading .mp-stamps {display:flex;flex-basis:auto}
+  [data-panel="auction"] .market-freshness {justify-content:start}
+  [data-panel="auction"] .mp-ranking .mp-stock-link small {display:block}
+  [data-panel="auction"] .mp-metrics {grid-template-columns:repeat(6,minmax(0,1fr))}
+  .context-workbench [data-panel="auction"] .mp-metrics>div {
+    grid-column:span 2;border-right:1px solid var(--line);padding:7px 8px;
+  }
+  .context-workbench [data-panel="auction"] .mp-metrics>div:nth-child(n+4) {grid-column:span 3}
+  .context-workbench [data-panel="auction"] .mp-metrics>div:is(:nth-child(3),:last-child) {border-right:0}
+  [data-panel="auction"] .mp-metrics strong {font-size:16px}
+}
+@container auction (max-width:510px) {
+  .auction-group[data-session="close"] .auction-choices {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .context-workbench .market-panel .auction-nav button {padding:3px 1px;gap:3px}
+  .context-workbench .market-panel .auction-nav button small {padding:1px 4px}
+  [data-panel="auction"] .mp-toolrow {gap:4px 8px;padding:8px}
+  [data-panel="auction"] .mp-toolrow input {width:auto;flex:1 1 115px}
+  [data-panel="auction"] .mp-summary-table .mp-table {table-layout:fixed}
+  [data-panel="auction"] .mp-summary-table .mp-table :is(th,td) {white-space:normal;padding:4px;font-size:12px;overflow-wrap:anywhere}
+  [data-panel="auction"] .mp-summary-table .mp-stock-link {width:100%;font-size:13px}
+  [data-panel="auction"] .mp-summary-table .mp-stock-link small {display:block;color:var(--text-2);font-size:12px}
+  [data-panel="auction"] .mp-scroll {max-height:none;overflow:visible}
+  [data-panel="auction"] .mp-scroll .mp-table,
+  [data-panel="auction"] .mp-scroll :is(thead,tbody) {display:block}
+  .context-workbench [data-panel="auction"] .mp-scroll .mp-table tr {display:grid;height:auto}
+  [data-panel="auction"] .mp-scroll thead tr {
+    grid-template-columns:repeat(auto-fit,minmax(56px,1fr));align-items:stretch;background:var(--surface-3)
+  }
+  .context-workbench [data-panel="auction"] .mp-scroll .mp-table th {
+    display:grid;place-items:center;text-align:center;padding:0;white-space:normal;
+  }
+  .context-workbench [data-panel="auction"] .mp-scroll .mp-table th.mp-index {display:none}
+  [data-panel="auction"] .mp-scroll tbody tr {
+    grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;position:relative;
+    border-bottom:1px solid var(--line-soft);padding:4px 8px 8px;
+  }
+  [data-panel="auction"] .mp-scroll tbody tr:nth-child(even) {background:var(--stripe)}
+  .context-workbench [data-panel="auction"] .mp-scroll .mp-table td {
+    display:block;height:auto;grid-column:span 2;border:none;padding:0;font-size:13px;
+    white-space:normal;overflow-wrap:anywhere;text-align:right;
+  }
+  .context-workbench [data-panel="auction"] .mp-scroll .mp-table td.mp-index {position:absolute;top:13px;left:6px}
+  .context-workbench [data-panel="auction"] .mp-scroll .mp-table td:nth-child(2) {
+    grid-column:span 4;text-align:left;padding-left:22px;
+  }
+  [data-panel="auction"] .mp-scroll .mp-table td:nth-child(n+4)::before {
+    content:attr(data-label);display:block;color:var(--text-2);font-size:12px;
+  }
+  [data-panel="auction"] .mp-stock {flex-direction:row;align-items:center;gap:6px}
+  [data-panel="auction"] .mp-table-section>.wb-pager {padding:0 8px;justify-content:center}
+}
+@container auction (max-width:345px) {
+  .auction-choices {grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-panel="auction"] .mp-rank-row {grid-template-columns:2ch minmax(84px,1fr) minmax(12px,18%) auto}
+}

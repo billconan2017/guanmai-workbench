@@ -1,0 +1,270 @@
+/* Keep the board index, its tabs and detail tables on a common content grid. */
+.context-workbench[data-page="sector"] .market-panel.live-market-views[data-panel-context="sector"],
+.context-workbench[data-page="sector"] .live-market-views > .market-panel[data-panel="sector"] {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+
+.context-workbench[data-page="sector"] .live-market-views > .market-panel[data-panel="sector"] > * {
+  min-width: 0;
+  grid-column: 1 / -1;
+}
+
+[data-panel="sector"] .sector-sources {
+  margin: 0;
+  min-width: 0;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+[data-panel="sector"] .sector-sources > summary {
+  width: fit-content;
+  min-height: 32px;
+  align-content: center;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+[data-panel="sector"] .sector-sources[open] > :not(summary) {
+  margin-block: 4px;
+}
+
+.context-workbench[data-page="sector"] [data-panel="sector"] .mp-rankings {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+[data-panel="sector"] .mp-ranking {
+  padding: 0;
+  overflow: hidden;
+}
+
+.context-workbench [data-panel="sector"] .mp-ranking > h3 {
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.context-workbench [data-panel="sector"] .sector-ranking-row {
+  display: grid;
+  grid-template-columns: 1.4em minmax(0, 1fr) minmax(12px, 15%) max-content;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 40px;
+  margin: 0;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+[data-panel="sector"] .sector-ranking-row + .sector-ranking-row {
+  border-top: 1px solid var(--line-soft);
+}
+
+[data-panel="sector"] .sector-ranking-row:is(:hover, :focus-visible) {
+  background: var(--accent-soft);
+}
+
+[data-panel="sector"] .sector-ranking-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+[data-panel="sector"] .rank-index {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+[data-panel="sector"] .rank-name {
+  justify-self: start;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-panel="sector"] .sector-ranking-row strong {
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-panel="sector"] .mp-toolrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(100px, 180px);
+  align-items: center;
+  gap: 4px 12px;
+  padding: 8px 12px;
+}
+
+[data-panel="sector"] .mp-toolrow h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 15px;
+}
+
+.context-workbench [data-panel="sector"] .mp-toolrow input {
+  justify-self: end;
+  width: 100%;
+}
+
+[data-panel="sector"] .mp-missing-col {
+  grid-column: 1 / -1;
+}
+
+.context-workbench[data-page="sector"] [data-panel="sector"] .mp-scroll {
+  min-height: 0;
+  max-height: 480px;
+  overflow: auto;
+}
+
+[data-panel="sector"] .mp-table th.numeric,
+[data-panel="sector"] .mp-table td.numeric,
+[data-panel="sector"] .mp-summary-table :is(th,td):not(:first-child) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-panel="sector"] .mp-table .mp-index {
+  width: 4ch;
+  color: var(--text-3);
+}
+
+.context-workbench [data-panel="sector"] .mp-table-section > .wb-pager {
+  width: 100%;
+  margin: 0;
+  padding: 6px 12px;
+  border-top: 1px solid var(--line-soft);
+}
+
+@media (max-width: 850px) {
+  .context-workbench[data-page="sector"] [data-panel="sector"] .mp-rankings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  [data-panel="sector"] .mp-ranking:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .context-workbench[data-page="sector"] .context-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 4px 8px;
+  }
+
+  .context-workbench[data-page="sector"] .context-heading h1 {
+    white-space: nowrap;
+  }
+
+  .context-workbench[data-page="sector"] .context-tools {
+    display: contents;
+  }
+
+  .context-workbench[data-page="sector"] .context-tools .stock-lookup {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-width: 0;
+  }
+
+  .context-workbench[data-page="sector"] .context-readonly {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .context-workbench [data-panel="sector"] > .mp-tabs {
+    gap: 4px;
+  }
+
+  .context-workbench [data-panel="sector"] > .mp-tabs button {
+    flex: 0 0 auto;
+    gap: 4px;
+    padding-inline: 7px;
+    white-space: nowrap;
+  }
+
+  .context-workbench [data-panel="sector"] .sector-ranking-row {
+    grid-template-columns: 1ch minmax(0, 1fr) max-content;
+    gap: 4px;
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+
+  [data-panel="sector"] .sector-ranking-row i {
+    display: none;
+  }
+
+  .context-workbench [data-panel="sector"] .mp-ranking > h3 {
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  [data-panel="sector"] .mp-toolrow {
+    grid-template-columns: minmax(0, 1fr) minmax(100px, 50%);
+    padding: 6px 8px;
+  }
+
+  .context-workbench [data-panel="sector"] .mp-table :is(th,td) {
+    padding-inline: 6px;
+  }
+
+  [data-panel="sector"] .mp-table .mp-index {
+    width: 2ch;
+  }
+}
+
+[data-panel="sector"] .sector-data-row { cursor: pointer; }
+[data-panel="sector"] .auction-scale-note {
+  margin: 0; padding: 4px 12px; color: var(--text-2); font-size: 12px;
+}
+[data-panel="sector"] .auction-move {
+  display: inline-grid; justify-items: end; gap: 3px; vertical-align: middle;
+}
+[data-panel="sector"] .auction-axis {
+  position: relative; display: block; width: 5em; height: 5px;
+  border-radius: 4px; background: var(--surface-3);
+}
+[data-panel="sector"] .auction-axis::after {
+  content: ""; position: absolute; inset: -1px auto -1px 50%;
+  width: 1px; background: var(--text-3);
+}
+[data-panel="sector"] .auction-axis b {
+  position: absolute; left: 50%; top: 0; bottom: 0; background: var(--up); border-radius: 2px;
+}
+[data-panel="sector"] .auction-axis b.negative {
+  left: auto; right: 50%; background: var(--down);
+}
+[data-panel="sector"] .sector-data-row:is(:hover,:focus-within) > td { background: var(--accent-soft); }
+[data-panel="sector"] .sector-preview-heading {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 12px; gap: 8px;
+}
+
+[data-panel="sector"] > .mp-tabs button { flex-shrink: 0; white-space: nowrap; }
+@media (max-width: 700px) {
+  .context-workbench[data-page="sector"] .context-bar {
+    display: flex; flex-wrap: wrap; gap: 4px 10px; overflow: visible;
+  }
+  .context-workbench[data-page="sector"] .context-bar .context-date { margin-left: auto; }
+  .context-workbench[data-page="sector"] .context-bar .context-clock { flex-wrap: nowrap; }
+  .context-workbench[data-page="sector"] .context-account small { display: block; font-size: 12px; }
+  .context-workbench[data-page="sector"] .context-account { margin-left: auto; }
+  .context-workbench [data-panel="sector"] > .mp-tabs { gap: 2px; }
+  .context-workbench [data-panel="sector"] > .mp-tabs button {
+    gap: 3px; padding-inline: 6px; min-height: 36px;
+  }
+  .context-workbench [data-panel="sector"] > .mp-tabs small { padding-inline: 4px; font-size: 12px; }
+}

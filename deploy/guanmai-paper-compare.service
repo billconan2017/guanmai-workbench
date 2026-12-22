@@ -1,0 +1,16 @@
+[Unit]
+Description=Guanmai paper accounts and decision receipts (local read-only)
+After=guanmai-workbench.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/guanmai-workbench
+EnvironmentFile=-%h/.config/guanmai/runtime.env
+Environment="PYTHONPATH=%h/guanmai-workbench/backend"
+ExecStart="%h/guanmai-workbench/.venv/bin/python" -B scripts/paper_compare.py
+UMask=0077
+KillSignal=SIGTERM
+SendSIGKILL=no
+TimeoutStartSec=45s
+NoNewPrivileges=true
+Nice=5

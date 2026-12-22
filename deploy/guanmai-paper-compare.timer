@@ -1,0 +1,21 @@
+[Unit]
+Description=Compare the original and multi-signal paper books each exchange day
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 09:29:20 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 09:34:15 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 09:46:56 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 09:52:10 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 10:02:20 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 11:32:35 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 13:12:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 14:55:30 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 15:04:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 15:14:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 15:38:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 17:45:00 Asia/Shanghai
+Persistent=true
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

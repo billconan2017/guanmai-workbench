@@ -1,0 +1,10 @@
+[Unit]
+Description=Guanmai close-minutes trading day schedule
+[Timer]
+OnCalendar=Mon..Fri *-*-* 15:35:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 15:50:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 16:30:00 Asia/Shanghai
+Persistent=true
+AccuracySec=1s
+[Install]
+WantedBy=timers.target

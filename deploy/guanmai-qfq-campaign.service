@@ -1,0 +1,26 @@
+[Unit]
+Description=Resume and audit an active Guanmai qfq daily campaign
+After=guanmai-workbench.service
+Wants=guanmai-qfq-coverage.timer
+ConditionPathExists=%h/.config/guanmai/qfq-campaign.env
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/guanmai-workbench
+EnvironmentFile=%h/.config/guanmai/runtime.env
+EnvironmentFile=%h/.config/guanmai/qfq-campaign.env
+ExecStart="%h/guanmai-workbench/.venv/bin/python" scripts/rebuild_qfq_history.py --start ${QFQ_START} --end ${QFQ_END} --output ${QFQ_OUTPUT}
+ExecStartPost="%h/guanmai-workbench/.venv/bin/python" scripts/audit_qfq_rebuild.py --start ${QFQ_AUDIT_START} --end ${QFQ_END} --settlement ${QFQ_SETTLEMENT} --output ${QFQ_COVERAGE}
+ExecStartPost="%h/guanmai-workbench/.venv/bin/python" tools/audit_data_gate.py --day ${QFQ_END} --output ${QFQ_GATE} --drill-dir ${QFQ_DRILLS} --publish
+ExecStartPost="%h/guanmai-workbench/.venv/bin/python" scripts/audit_qfq_year.py --end ${QFQ_END} --output ${QFQ_OUTPUT}/F-年度进度.json
+ExecStartPost=/usr/bin/mv -- %h/.config/guanmai/qfq-campaign.env %h/.config/guanmai/qfq-campaign.reviewed
+Restart=on-failure
+RestartSec=60s
+TimeoutStartSec=infinity
+KillSignal=SIGTERM
+SendSIGKILL=no
+UMask=0077
+Nice=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,8 @@
+<template><section v-if="data?.ready" class="wb-panel"><h3>强势延续持仓 · 最长15个交易日</h3><p class="wb-footnote">固定前轮承接＋题材候选 · 各方案统一入场日期范围 · 收盘转弱信号下一交易日收盘退出 · 研究对照，未替换实时策略</p><div class="wb-mode"><button v-for="(s,i) in data.rows[0].segments" :key="s.label" :class="{active:index===i}" @click="index=i">{{s.label}}</button></div><PagedList :items="data.rows" :reset-key="index" v-slot="{rows: pageRows}"><div class="wb-table-scroll"><table class="wb-table"><thead><tr><th>退出方案</th><th>交易数</th><th>账户净变化</th><th>最大回撤</th><th>滑点加倍</th><th>平均持有</th><th>超过5日</th><th>核验</th></tr></thead><tbody><tr v-for="r in pageRows" :key="r.key"><td>{{r.label}}{{r.key===data.training_selection?' · 训练选择':''}}</td><td>{{seg(r).normal.closed}}</td><td>{{pct(seg(r).normal.return_pct)}}</td><td>{{pct(seg(r).normal.max_drawdown_pct)}}</td><td>{{pct(seg(r).stress.return_pct)}}</td><td>{{seg(r).normal.mean_hold}}日</td><td>{{seg(r).normal.over5}}笔</td><td>{{seg(r).normal.complete&&seg(r).stress.complete?'完整':'未决，仅暂估'}}</td></tr></tbody></table></div></PagedList><p class="wb-footnote">当前区间统一最后入场日 {{data.rows[0].segments[index].entry_cutoff}}；不同持有期占用资金不同，实际成交笔数可以不同。净收益不是单笔涨幅。</p><details><summary>强势、转弱及成交规则</summary><p class="wb-footnote" v-for="s in data.rules" :key="s">{{s}}</p></details></section></template>
+<script setup>
+import PagedList from './PagedList.vue'
+import {ref,onMounted,onUnmounted} from 'vue'
+import axios from 'axios'
+const data=ref(null),index=ref(3),pct=v=>v==null?'—':Number(v).toFixed(2)+'%',seg=r=>r.segments[index.value];let alive=true
+onMounted(async()=>{try{const r=await axios.get('/api/workbench/extended-holds-v6');if(alive)data.value=r.data}catch{}});onUnmounted(()=>{alive=false})
+</script>

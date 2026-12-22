@@ -1,0 +1,12 @@
+[Unit]
+Description=Check local news after ingestion, including overnight and weekend alerts
+
+[Timer]
+OnCalendar=*-*-* 00:00:10 Asia/Shanghai
+OnCalendar=*-*-* 07..22:*:15 Asia/Shanghai
+OnCalendar=*-*-* 23:00:15 Asia/Shanghai
+Persistent=true
+AccuracySec=2s
+
+[Install]
+WantedBy=timers.target

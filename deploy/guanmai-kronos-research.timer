@@ -1,0 +1,14 @@
+[Unit]
+Description=Guanmai post-close Kronos research and late archive retries (Asia/Shanghai)
+
+[Timer]
+OnCalendar=*-*-* 17:40:00 Asia/Shanghai
+OnCalendar=*-*-* 19:40:00 Asia/Shanghai
+OnCalendar=*-*-* 22:20:00 Asia/Shanghai
+OnCalendar=*-*-* 08:10:00 Asia/Shanghai
+Persistent=true
+AccuracySec=30s
+Unit=guanmai-kronos-research.service
+
+[Install]
+WantedBy=timers.target

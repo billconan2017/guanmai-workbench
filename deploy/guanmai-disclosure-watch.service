@@ -1,0 +1,15 @@
+[Unit]
+Description=Guanmai local disclosure receipts for premarket and simulated entry checks
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/guanmai-workbench
+ExecStart=/usr/bin/python3 -B scripts/disclosure_watch.py
+Environment=TZ=Asia/Shanghai
+Nice=15
+IOSchedulingClass=idle
+TimeoutStartSec=40
+KillSignal=SIGTERM
+SendSIGKILL=no
+NoNewPrivileges=true
+UMask=0077

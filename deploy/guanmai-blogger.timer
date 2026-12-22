@@ -1,0 +1,9 @@
+[Unit]
+Description=Guanmai public blogger updates (including weekend reviews)
+[Timer]
+OnCalendar=*-*-* 08:30:00
+OnCalendar=*-*-* 23:00:00
+Persistent=true
+Unit=guanmai-blogger.service
+[Install]
+WantedBy=timers.target

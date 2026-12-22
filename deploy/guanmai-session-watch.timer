@@ -1,0 +1,21 @@
+[Unit]
+Description=Check Guanmai session data receipts and trading-day rollover
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 09:10:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 09:28:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 09:47:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 10:02:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 10:30:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 11:20:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 13:15:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 14:38:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 15:02:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 15:25:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 18:05:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 22:25:00 Asia/Shanghai
+Persistent=true
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

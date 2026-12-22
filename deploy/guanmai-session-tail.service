@@ -1,0 +1,15 @@
+[Unit]
+Description=Reconcile missing native minutes at the Shanghai session boundary
+After=guanmai-workbench.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/guanmai-workbench
+EnvironmentFile=%h/.config/guanmai/runtime.env
+Environment=PG_HOST=%h/.local/share/guanmai/postgres/socket PG_PORT=55440 PG_DATABASE=postgres
+ExecStart="%h/guanmai-workbench/.venv/bin/python" -B -u scripts/reconcile_candidate_minutes.py
+TimeoutStartSec=110
+KillSignal=SIGTERM
+SendSIGKILL=no
+UMask=0077
+Nice=5

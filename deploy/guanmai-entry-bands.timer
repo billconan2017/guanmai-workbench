@@ -1,0 +1,15 @@
+[Unit]
+Description=Guanmai pre-open identity preparation and three-source morning band checks
+
+[Timer]
+Unit=guanmai-entry-watch@bands.service
+OnCalendar=Mon..Fri *-*-* 08:50..59:21 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 09:00..29:21 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 09:30..59:03 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 10:*:03 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 11:00..29:03 Asia/Shanghai
+AccuracySec=1s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

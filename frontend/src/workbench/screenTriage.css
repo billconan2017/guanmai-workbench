@@ -1,0 +1,44 @@
+.context-workbench .wb-screen-panel .screen-groups {
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;
+  margin:12px 0 4px;padding:0;background:transparent;border:0;width:100%;
+}
+.context-workbench .screen-groups button {
+  display:flex;align-items:center;justify-content:space-between;gap:4px;padding:8px 12px;
+  min-width:0;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);
+  color:var(--text-2);font-size:13px;cursor:pointer;
+}
+.context-workbench .screen-groups b {font-size:18px;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--text)}
+.context-workbench .screen-groups button:is(:hover,[aria-pressed=true]) {
+  color:var(--accent);border-color:var(--accent);background:var(--accent-soft);font-weight:600
+}
+.context-workbench .screen-groups button[aria-pressed=true] b {color:inherit}
+.context-workbench .wb-screen-panel .reason-ellipsis[data-tier=pending] {color:var(--warn);font-weight:600}
+.context-workbench .wb-screen-panel .track-evidence {color:var(--teal);background:var(--teal-soft)}
+.context-workbench[data-page=screen] .wb-screen-panel .wb-panel-title>div:first-child {display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+.context-workbench[data-page=screen] .wb-screen-panel .wb-panel-title>div:first-child>span {display:flex;align-items:center;gap:4px;color:var(--text-2)}
+.context-workbench[data-page=screen] .wb-screen-panel {margin-bottom:12px}
+.context-workbench .wb-screen-panel .wb-table-scroll.page-scroll {max-height:560px}
+@media(min-width:901px){
+ .context-workbench[data-page=screen] .wb-screen-panel .wb-table-scroll.page-scroll:not(:has(tbody tr:nth-child(11))) {max-height:none}
+}
+@media(max-width:1070px){
+ .context-workbench .wb-screen-panel .screen-groups {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ .context-workbench .wb-screen-panel .screen-groups {gap:4px}
+ .context-workbench .screen-groups button {flex-direction:column;padding:5px 2px;gap:2px;font-size:12px}
+ .context-workbench .screen-groups b {font-size:16px}
+}
+@media(min-width:901px){
+ .context-workbench[data-page=screen] .wb-screen-panel .wb-table tbody tr td {padding-block:5px;line-height:1.3}
+ .context-workbench[data-page=screen] .wb-screen-panel .wb-table .stock-name {margin-block:-4px}
+ .context-workbench[data-page=screen] .wb-screen-panel .wb-table tbody td>small {margin:2px 0 0}
+}
+.context-workbench .pending-reasons {display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-block:6px}
+.context-workbench .pending-reasons button {
+  background:var(--surface-2);border:1px solid var(--line);border-radius:8px;
+  color:var(--text-2);font:inherit;font-size:13px;cursor:pointer;padding:4px 10px
+}
+.context-workbench .pending-reasons button:is([aria-pressed=true],:hover){
+ color:var(--accent);background:var(--accent-soft);border-color:var(--accent)
+}

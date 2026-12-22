@@ -1,0 +1,15 @@
+[Unit]
+Description=Guanmai continuous quote sampler and minute watchdog
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 09:30:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 13:00:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 09:30..59:05 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 10:*:05 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 11:00..29:05 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 13,14:*:05 Asia/Shanghai
+AccuracySec=1s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

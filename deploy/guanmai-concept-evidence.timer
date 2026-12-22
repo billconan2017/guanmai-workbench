@@ -1,0 +1,14 @@
+[Unit]
+Description=Guanmai previous pool before open, actual pool after close and gap retries
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 08:10:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 08:42:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 16:08:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 17:22:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 22:32:00 Asia/Shanghai
+Persistent=true
+AccuracySec=10s
+
+[Install]
+WantedBy=timers.target

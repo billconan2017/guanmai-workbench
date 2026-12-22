@@ -1,0 +1,16 @@
+[Unit]
+Description=Guanmai daily candidate receipts (%i)
+After=guanmai-workbench.service network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/guanmai-workbench
+EnvironmentFile=%h/.config/guanmai/runtime.env
+Environment=TZ=Asia/Shanghai PYTHONDONTWRITEBYTECODE=1 GUANMAI_STATE=%h/.local/share/guanmai/postgres PG_HOST=%h/.local/share/guanmai/postgres/socket PG_PORT=55440 PG_USER=%u PG_DATABASE=postgres
+ExecStart="%h/guanmai-workbench/.venv/bin/python" -B scripts/entry_watch.py %i
+TimeoutStartSec=150
+KillSignal=SIGTERM
+SendSIGKILL=no
+UMask=0077
+NoNewPrivileges=yes
+Nice=5

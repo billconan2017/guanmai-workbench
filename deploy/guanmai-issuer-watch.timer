@@ -1,0 +1,18 @@
+[Unit]
+Description=Guanmai issuer disclosures before auction and during the exchange session
+
+[Timer]
+Unit=guanmai-entry-watch@issuer.service
+OnCalendar=Mon..Fri *-*-* 08:20,35,45,55:05 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 09,10:00/3:04 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 11:00,03,06,09,12,15,18,21,24,27:04 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 12:47,56:04 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 13,14:00/5:04 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 15:05:04 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 16:03:04 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 18,21:05:04 Asia/Shanghai
+Persistent=true
+AccuracySec=2s
+
+[Install]
+WantedBy=timers.target

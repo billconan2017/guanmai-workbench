@@ -1,0 +1,9 @@
+[Unit]
+Description=Refresh measured YTD and long-history coverage while a campaign is active
+PartOf=guanmai-qfq-campaign.service
+
+[Timer]
+OnActiveSec=5s
+OnUnitInactiveSec=10min
+AccuracySec=15s
+Unit=guanmai-qfq-coverage.service

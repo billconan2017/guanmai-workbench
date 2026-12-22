@@ -1,0 +1,430 @@
+/* The shell owns the palette. Original modules read the aliases below; market
+   panels, the date controls and the chart drawer inherit the same surfaces. */
+.context-workbench {
+  min-height:100vh; min-height:100dvh; background:var(--canvas);
+  color-scheme: light;
+  --canvas: #eef1f6;
+  --surface: #ffffff;
+  --surface-2: #f6f8fb;
+  --line: #dbe2ec;
+  --text: #111a26;
+  --text-2: #556377;
+  --text-3: #8695a8;
+  --accent: #2563eb;
+  --up: #d33143;
+  --down: #158451;
+  --on-accent: #fff;
+  --card-shadow: 0 1px 2px rgba(0,0,0,.06);
+  --corner: 10px;
+  --side: 184px;
+  --paper: var(--surface);
+  --soft: var(--surface-2);
+  --ink: var(--text);
+  --muted: var(--text-2);
+  --link: var(--accent);
+  --blue: var(--accent);
+  --blue-soft: var(--surface-2);
+  color: var(--text);
+  background: var(--canvas);
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.context-workbench .wb-sidebar {
+  width: var(--side);
+  padding: 16px 12px;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+.context-workbench .wb-brand {
+  gap: 12px;
+  margin: 0 0 12px;
+  padding: 0 8px 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font-size: 22px;
+}
+.context-workbench .wb-brand-mark {
+  width: 36px; height: 36px;
+  border-color: var(--accent);
+  border-radius: var(--corner);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 21px;
+}
+.context-workbench .wb-brand small {color: var(--text-2); font-size: 13px; letter-spacing: 0}
+.context-workbench .wb-topnav {gap: 0}
+.context-workbench .wb-nav-label {
+  margin: 12px 0 0; padding: 0 12px;
+  color: var(--text-2); font-size: 13px; font-weight: 600;
+}
+.context-workbench .wb-nav {
+  min-height: 44px; padding: 8px 12px; gap: 12px;
+  border: 0; border-radius: var(--corner);
+  background: transparent; color: var(--text-2);
+}
+.context-workbench .wb-nav span {font-size: 14px}
+.context-workbench .wb-nav:hover {color: var(--text); background: var(--surface-2)}
+.context-workbench .wb-nav.active {
+  background: var(--surface-2); color: var(--accent);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.context-workbench .wb-nav.active svg {opacity: 1}
+.context-workbench .wb-main {
+  margin: 0 0 0 var(--side); width: calc(100% - var(--side)); min-width: 0;
+  padding: 0 24px 24px; background: var(--canvas);
+}
+.context-bar {
+  position: sticky; top: 0; z-index: 12;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 16px;
+  min-height: 64px; padding: 8px 24px; margin: 0 -24px;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
+}
+.context-bar[class*=band-] {border-top: 4px solid var(--text-3)}
+.context-bar.band-up {border-top-color: var(--up)}
+.context-bar.band-down {border-top-color: var(--down)}
+.context-switch {
+  display: inline-flex; overflow: hidden; flex: none;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--corner);
+}
+.context-switch button {
+  display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 8px 12px;
+  border: 0; border-radius: 0; background: transparent; color: var(--text-2);
+  font-size: 14px; font-weight: 600; line-height: 1.25;
+}
+.context-switch button[aria-pressed=true] {background: var(--accent); color: var(--on-accent)}
+.context-switch button i,.context-risk i,.context-health i {
+  display: inline-block; flex: none; width: 8px; height: 8px;
+  border: 1px solid currentColor; border-radius: 50%;
+}
+.context-switch button[aria-pressed=true] i {background: currentColor}
+.context-clock,.context-date,.context-refresh,.context-risk,.context-health,.context-health span {
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.context-clock,.context-date {gap: 12px}
+.context-clock time {color: var(--text); font-size: 17px; font-weight: 650; letter-spacing: .02em}
+.context-workbench .context-date input {
+  width: auto; min-height: 36px; padding: 0 8px;
+  color: var(--text); background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: var(--corner); font-size: 14px;
+}
+.context-date span,.context-readonly {color: var(--accent); font-size: 13px; white-space: nowrap}
+.context-refresh,.context-risk,.context-health {color: var(--text-2); font-size: 13px; white-space: nowrap}
+.context-refresh input {margin: 0}
+.context-account {display: flex; gap: 16px; margin-left: auto}
+.context-account>span {display: grid; text-align: right; white-space: nowrap}
+.context-account small {color: var(--text-2); font-size: 13px}
+.context-account b {color: var(--text); font-size: 16px; font-weight: 650; line-height: 1.35}
+.context-risk i {background: var(--text-3); border: 0}
+.context-risk.paused i {background: var(--up)}
+.context-health {gap: 12px; padding-left: 16px; border-left: 1px solid var(--line)}
+.context-health i {border-color: var(--text-3)}
+.context-health .available {background: var(--down); border-color: var(--down)}
+.context-health .limited {background: var(--up); border-color: var(--up)}
+.context-heading {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px 0;
+}
+.context-breadcrumb {display: flex; gap: 8px; color: var(--text-2); font-size: 13px}
+.context-breadcrumb span {color: var(--text-3)}
+.context-heading h1 {margin: 0; color: var(--text); font-size: 24px; line-height: 1.35; font-weight: 650}
+.context-tools {display: flex; align-items: center; flex-wrap: wrap; gap: 8px}
+
+/* All free-standing cards are raised once. A card inside another card becomes
+   an inset section without another shadow; descendants use the same inset. */
+.context-workbench :is(.wb-panel,.exec-desk,.mood-desk,.wb-plan,.wb-secondary-market,.wb-metrics article,
+  .account-summary,.account-overview,.account-stats article,.wb-hero,.monitor-card,.monitor-status,
+  .wb-phasebar,.strategy-step,.strategy-rule,.forward-toggle,.wb-notice) {
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--line); border-radius: var(--corner); box-shadow: var(--card-shadow);
+}
+.context-workbench :is(.wb-panel,.exec-desk,.mood-desk,.wb-plan,.wb-secondary-market,.wb-hero,.wb-metrics article) {
+  padding: 16px; margin-bottom: 12px;
+}
+.context-workbench :is(.wb-panel,.exec-desk,.mood-desk,.monitor-card,.wb-plan) :is(.wb-panel,.account-summary,
+  .wb-metrics article,.strategy-step,.strategy-rule,.exec-signal,.mood-box,.mood-verdict,.mood-metrics) {
+  background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--line); border-radius: var(--corner); box-shadow: none;
+}
+.context-workbench :is(.wb-panel,.exec-desk,.mood-desk) :is(.wb-panel,.mood-box,.strategy-step) .wb-panel {
+  padding-inline: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent;
+}
+.context-workbench :is(.account-overview-summary .account-summary,.account-summary) {
+  min-height: 72px; margin: 0 0 12px; padding: 12px 0; border-radius: var(--corner)
+}
+.context-workbench .account-summary>div {gap: 0; padding: 0 16px; border-color: var(--line)}
+.context-workbench .account-summary b {font-size: 22px; color: var(--text)}
+.context-workbench .account-summary em {font-size: 13px; color: var(--text-3)}
+.context-workbench :is(.account-summary small,.wb-muted,.wb-panel-title span,.wb-panel-title a,.wb-footnote,
+  .wb-auto,.wb-footer,.exec-reason,.exec-stock-meta,.exec-status,.mood-title span,.wb-chart-note) {
+  color: var(--text-2); font-size: 13px; line-height: 1.5;
+}
+.context-workbench .wb-footer {border-color: var(--line); padding: 12px 0}
+.context-workbench :is(.wb-overview-grid,.overview-monitor,.wb-review-grid,.wb-context-grid,.monitor-grid,.account-overview) {
+  gap: 12px;
+}
+.context-workbench .wb-panel-title {min-height: 28px; margin: 0 0 8px; gap: 12px}
+.context-workbench .wb-panel h3,.context-workbench :is(.exec-heading,.mood-heading) h2 {font-size: 16px}
+.context-workbench .forward-toggle {display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 12px 16px; color: var(--accent)}
+.context-workbench :is(.wb-button,input,select,textarea,.wb-close,.wb-mode) {
+  background: var(--surface-2); color: var(--text); border-color: var(--line); border-radius: var(--corner); font-size: 14px;
+}
+.context-workbench :is(input,textarea)::placeholder {color: var(--text-3)}
+.context-workbench .wb-button {padding: 8px 12px; font-size: 14px; line-height: 1.25; box-shadow: none}
+.context-workbench .wb-button.small {padding: 8px; font-size: 13px}
+.context-workbench .wb-button:hover {border-color: var(--accent); background: var(--surface-2); color: var(--accent)}
+.context-workbench .wb-button.primary,.context-workbench .wb-button.primary:hover {color: var(--on-accent); border-color: var(--accent); background: var(--accent)}
+.context-workbench :is(button,input,textarea,select):disabled {cursor: not-allowed; opacity: .6}
+.context-workbench .wb-text-button,.context-workbench .text-action {
+  border: none; color: var(--accent); background: transparent; font-size: 14px;
+}
+.context-workbench .wb-text-button:hover {text-decoration: underline}
+.context-workbench .wb-mode {padding: 0; overflow: auto; gap: 0; border: 1px solid var(--line)}
+.context-workbench .wb-mode button {min-height: 36px; padding: 8px 12px; border-radius: 0; background: transparent; color: var(--text-2); font-size: 13px; box-shadow: none}
+.context-workbench .wb-mode button.active {color: var(--accent); background: var(--surface-2); box-shadow: inset 0 -2px var(--accent)}
+.context-workbench :is(.wb-empty,.wb-rules,.wb-notice,.wb-empty strong,.wb-rules strong,details>summary) {color: var(--text-2); font-size: 14px}
+.context-workbench :is(.wb-rules,.account-data-note,.account-rule-strip,.account-execution-note,.exec-decision,.wb-tags span,.quiet-tag) {
+  background: var(--surface-2); border-color: var(--line); color: var(--text-2); border-radius: var(--corner);
+}
+.context-workbench .wb-notice.error {background: var(--surface); color: var(--up); border-color: var(--line)}
+.context-workbench .wb-drawer {background: var(--surface); color: var(--text); border-color: var(--line)}
+.context-workbench .wb-drawer-backdrop {background: rgba(18,24,33,.48)}
+.context-workbench .wb-table-scroll,.context-workbench .plans-table-wrap {max-width: 100%; overflow: auto}
+.context-workbench :is(.wb-table,.plans-table) {
+  font-size: 14px; color: var(--text); border-collapse: collapse; background: transparent;
+}
+.context-workbench :is(.wb-table,.plans-table) :is(td,th) {
+  height: 40px; padding: 8px 12px; border-color: var(--line); font-size: 14px; line-height: 1.35;
+}
+.context-workbench :is(.wb-table,.plans-table) th,.context-workbench .wb-table th button {
+  color: var(--text-2); background: var(--surface-2); font-size: 12px; font-weight: 600;
+}
+.context-workbench :is(.wb-table,.plans-table) :is(td,td strong) {color: var(--text); font-size: 14px}
+.context-workbench :is(.wb-table,.plans-table) :is(td small,.wb-tags span) {color: var(--text-2); font-size: 13px}
+.context-workbench :is(.wb-table,.plans-table) tbody tr:nth-child(even) {background: transparent}
+.context-workbench :is(.wb-table,.plans-table) tbody tr:is(:hover,.selected) {background: var(--surface-2)}
+.context-workbench :is(.holding-line,.trade-row,.wb-check-row,.decision-compact-row,.exec-signal,.quality-row,.reason-list li) {
+  min-height: 44px; padding-block: 8px; border-color: var(--line); font-size: 14px;
+}
+.context-workbench :is(.quality-session,.quality-session b,.exec-funnel b,.exec-stock-line strong,.mood-metrics strong,
+  .mood-title h3,.wb-empty strong,.mood-sectors strong,.exec-list-label,.wb-phasebar button span) {color: var(--text)}
+.context-workbench :is(.quality-session strong,.quality-session small,.trade-row time,.trade-row small,.holding-line span,
+  .holding-line small,.exec-stock-meta span,.exec-reason,.mood-metrics small,.mood-level small,.mood-top small) {
+  color: var(--text-2); font-size: 13px;
+}
+.context-workbench :is(.mood-metrics em,.holding-line small,.trade-row small) {color: var(--text-3)}
+.context-workbench :is(.quality-session,.quality-session:first-child,.exec-funnel,.exec-linked,.mood-grid,.trade-row) {border-color: var(--line)}
+.context-workbench :is(.mood-verdict,.mood-box,.mood-metrics,.exec-signal) {padding: 12px}
+.context-workbench :is(.mood-metrics article,.mood-ladder button,.mood-sectors button,.exec-stage-tabs,.exec-stage-tabs button,
+ .exec-dispositions button,.wb-phasebar button,.wb-sector-strip button,.period-tabs,.period-tabs button,.review-list>button,.research-tabs button) {
+  background: var(--surface-2); color: var(--text); border-color: var(--line); border-radius: var(--corner); font-size: 14px;
+}
+.context-workbench .mood-metrics {padding: 0; gap: 0; overflow: hidden}
+.context-workbench .mood-metrics article {border-radius: 0; padding: 12px 8px}
+.context-workbench .mood-metrics strong {font-size: 20px}
+.context-workbench :is(.mood-sector-track,.mood-breadth) {background: var(--line)}
+.context-workbench :is(.exec-stage-tabs,.exec-status,.exec-list-label,.exec-funnel,.wb-metrics small) {color: var(--text-2); font-size: 13px}
+.context-workbench :is(.exec-linked,.exec-linked .wb-intraday,.exec-record,.mood-level,.mood-history,.mood-bars,.review-chart,.quote-terminal,.quote-context) {
+  background: transparent; color: var(--text-2); border-color: var(--line);
+}
+.context-workbench .exec-linked.wb-empty {display: grid; align-content: center; gap: 8px; min-height: 132px; text-align: center; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--corner)}
+.context-workbench .exec-linked.wb-empty p {margin: 0}
+.context-workbench .exec-status {padding: 0 8px; background: transparent; border: 1px solid var(--line); border-radius: var(--corner)}
+.context-workbench :is(.exec-stage-tabs button.active,.exec-signal.chosen,.wb-phasebar button.active,.mood-sectors button.selected,
+ .period-tabs button.active,.review-list>button.selected,.research-tabs button.active) {
+  color: var(--accent); border-color: var(--accent); background: var(--surface-2)
+}
+.context-workbench .mood-verdict.warm strong {color: var(--up)}
+.context-workbench .mood-verdict.cool strong {color: var(--down)}
+.context-workbench .system-monitor {--ink: var(--text); --muted: var(--text-2); --surface: inherit; --line: inherit; --bg: var(--canvas); --info: var(--accent); font-size: 14px}
+
+/* These modules also have scoped styles from the original terminal. Keep their
+   controls, data rows and evidence captions on the same three surfaces. */
+.context-workbench[data-context] .account-stats article,
+.context-workbench[data-context] .account-stats article:first-child {
+  padding: 16px; gap: 8px; border: 1px solid var(--line); border-radius: var(--corner);
+  background: var(--surface); box-shadow: var(--card-shadow);
+}
+.context-workbench[data-context] :is(.strategy-flow,.strategy-all-rules,.account-pulse h3,.context-strip b,.plan-stock b) {color: var(--text)}
+.context-workbench[data-context] :is(.wb-filterbar,.plans-filters,.plans-footer) :is(input,select),
+.context-workbench[data-context] :is(.wb-preset,.wb-pagination button,.plan-actions button,.plans-footer button,
+  .strategy-status-grid>div,.strategy-status-note,.account-rule-strip span,.data-params,.data-json,.data-values) {
+  background: var(--surface-2); border-color: var(--line); border-radius: var(--corner); color: var(--text);
+}
+.context-workbench[data-context] :is(.wb-filterbar,.plans-filters,.plans-footer) :is(input,select) {font-size: 14px; padding: 8px}
+.context-workbench[data-context] :is(.wb-preset,.wb-pagination button,.plan-actions button,.plans-footer button) {padding: 8px; font-size: 13px}
+.context-workbench[data-context] :is(.wb-tags span,.wb-status,.section-kicker,.screen-priority-note,.account-health,
+  .wb-phasebar button small,.wb-phasebar em,.wb-phasebar b,.wb-filter-numbers label,.wb-pagination span,.wb-metrics label,
+  .wb-breadth small,.mood-box .wb-muted,.mood-bars,.mood-bars strong,.exec-signal .exec-reason,.exec-linked.wb-empty p,
+  .coverage-result small,.coverage-result span,.step-top small,.strategy-maintenance span,.strategy-workflow h2 small,
+  .account-stats small,.chart-dates span,.decision-compact-row b,.plans-footer span,.plans-toolbar small) {
+  font-size: 13px; color: var(--text-2);
+}
+.context-workbench[data-context] :is(.mood-sectors button strong,.plan-stock b,.coverage-result b) {font-size: 14px; color: var(--text)}
+.context-workbench[data-context] .observation-plans .plans-table tbody tr,
+.context-workbench[data-context] .observation-plans .plans-table tr:nth-child(n)>td {
+  background: transparent; border-color: var(--line); color: var(--text);
+}
+.context-workbench[data-context] .observation-plans .plans-table tr:is(:hover,.expanded,.plan-detail)>td {
+  background: var(--surface-2);
+}
+.context-workbench[data-context] .observation-plans .plans-table td {height: 40px; padding: 0 12px; line-height: 1.25}
+.context-workbench[data-context] .observation-plans .plans-table td>small {margin-top: 0; font-size: 13px; color: var(--text-2)}
+.context-workbench[data-context] .plan-stock {display: inline-flex; align-items: baseline; gap: 8px}
+.context-workbench[data-context] .plan-stock small {font-size: 13px; color: var(--text-2)}
+.context-workbench[data-context] .wb-table td>button:not(.wb-button):not(.wb-text-button) {
+  background: var(--surface-2); border-color: var(--line); border-radius: var(--corner); color: var(--accent); font-size: 13px;
+}
+.context-workbench[data-context] .account-rule-strip {background: transparent}
+.context-workbench[data-context] :is(.exec-dispositions button,.mood-level,.data-flow-row,.plans-toolbar,.review-list>button) {min-height: 44px}
+.context-workbench[data-context] :is(.wb-panel,.account-space,.strategy-workflow) .help-tip>button {background: transparent; color: var(--text-2); border-color: var(--line); font-size: 13px}
+.context-workbench[data-context] .help-tip [role=tooltip] {background: var(--surface-2); color: var(--text); border-color: var(--line)}
+
+@media (min-width: 900px) {
+  .context-workbench .session-trades .trade-row {
+    grid-template-columns: 2.5em minmax(8em,1fr) 6em minmax(10em,1fr) minmax(12em,2.5fr);
+    gap: 12px;
+  }
+  .context-workbench .session-trades .trade-context {grid-column: auto; color: var(--text-2); font-size: 13px}
+}
+@media (max-width: 1200px) {
+  .context-workbench {--side: 152px}
+  .context-bar {gap: 8px 12px}
+  .context-health {padding-left: 0; border: 0}
+}
+@media (max-width: 900px) {
+  .context-bar {position: relative}
+  .context-workbench .wb-main {padding-inline: 16px}
+  .context-bar {margin-inline: -16px; padding-inline: 16px}
+}
+@media (max-width: 700px) {
+  .context-workbench .wb-sidebar {width: 100%; height: auto; position: relative; inset: auto; padding: 8px 12px 0; border: 0; border-bottom: 1px solid var(--line)}
+  .context-workbench .wb-brand {display: flex; align-items: center; padding: 0; margin: 0 0 8px; gap: 8px; font-size: 18px; border: 0}
+  .context-workbench .wb-brand-mark {width: 28px; height: 28px; font-size: 16px}
+  .context-workbench .wb-brand small,.context-workbench .wb-nav-label {display: none}
+  .context-workbench .wb-topnav {display: flex; flex-flow: row nowrap; width: 100%; align-items: center; gap: 0; overflow-x: auto; padding: 0 0 8px}
+  .context-workbench .wb-nav {width: auto; flex: none; min-height: 44px; padding: 8px}
+  .context-workbench .wb-nav svg {width: 16px; height: 16px}
+  .context-workbench .wb-nav.active {box-shadow: inset 0 -2px var(--accent)}
+  .context-workbench .wb-main {width: 100%; margin: 0; padding: 0 12px 16px; min-width: 0}
+  .context-bar {display: grid; grid-template-columns: auto minmax(0,1fr); gap: 8px 12px; padding: 12px; margin: 0 -12px}
+  .context-clock,.context-date {justify-content: flex-end; gap: 8px; flex-wrap: wrap}
+  .context-date span {font-size: 13px}
+  .context-account {justify-self: start; grid-column: 1/-1; grid-row: 2; margin: 0; gap: 24px}
+  .context-account>span {text-align: left}
+  .context-risk {grid-column: 2; grid-row: 2; justify-self: end}
+  .context-health {grid-column: 1/-1; justify-content: flex-start}
+  .context-heading {padding: 12px 0; flex-wrap: wrap}
+  .context-heading h1 {font-size: 21px}
+  .context-workbench :is(.wb-panel,.exec-desk,.mood-desk,.wb-plan,.wb-secondary-market,.wb-hero,.wb-metrics article) {padding: 12px}
+  .context-workbench .wb-footer {flex-wrap: wrap}
+}
+@media (max-width: 899px) {
+  .context-workbench .session-trades .trade-row {
+    box-sizing: border-box; height: 44px; min-height: 44px; padding-block: 0;
+    grid-template-columns: auto minmax(0,1fr) auto; grid-template-rows: 22px 21px;
+    align-items: center; gap: 0 8px;
+  }
+  .context-workbench .session-trades .trade-row>b {grid-area: 1 / 1}
+  .context-workbench .session-trades .trade-row>button {grid-area: 1 / 2; white-space: nowrap; overflow: hidden; max-width: 100%; text-overflow: ellipsis}
+  .context-workbench .session-trades .trade-row>span {grid-area: 1 / 3; white-space: nowrap}
+  .context-workbench .session-trades .trade-row>time {grid-area: 2 / 3; text-align: right; font-size: 13px}
+  .context-workbench .session-trades .trade-context {
+    grid-area: 2 / 1 / 3 / 3; min-width: 0; white-space: nowrap; overflow-x: auto; scrollbar-width: none;
+    flex-wrap: nowrap; color: var(--text-2); font-size: 13px; line-height: 20px;
+  }
+  .context-workbench .session-trades .trade-context>* {flex-shrink: 0}
+}
+
+/* The main column owns the viewport. Each page keeps a single primary scroll
+   region, except the account whose tabs own their scroll positions. */
+.context-workbench :is(.wb-main,.context-content,.page-frame,.page-fixed,.page-scroll,
+  .wb-panel,.wb-overview-grid,.account-space,.wb-review-grid,.wb-context-grid) {
+  min-width: 0; min-height: 0;
+}
+.page-frame {display:flex; flex-direction:column; gap:16px; height:auto}
+.page-frame>.page-fixed {flex:0 0 auto}
+.page-body {min-width:0; min-height:0}
+.page-title-line {display:flex; align-items:center; gap:12px}
+.forward-badge {color:var(--text-2); background:var(--surface-2); border:1px solid var(--line); border-radius:10px; font-size:12px; padding:2px 8px}
+.context-workbench .wb-table-scroll {max-width:100%;overflow:auto}
+.context-workbench .wb-table th {position:sticky; top:0; z-index:2; background:var(--surface)}
+.context-workbench .wb-table td {white-space:nowrap}
+.context-workbench .reason-ellipsis {display:block; max-width:26ch; white-space:nowrap; text-overflow:ellipsis; overflow:hidden}
+.review-detail>summary {cursor:pointer; font-weight:600}
+.review-detail>summary small {margin-left:8px; font-weight:400; color:var(--text-2)}
+.review-detail[open]>summary {margin-bottom:12px}
+@media (min-width:901px) {
+  .context-workbench .wb-main {box-sizing:border-box; padding-bottom:0}
+  .context-workbench .wb-footer {margin:0; padding:8px 0}
+  .context-workbench .wb-sidebar {height:100dvh; min-height:0; overflow-y:auto}
+}
+@media (max-width:900px) {
+  .context-workbench :is(.context-content,.page-frame,.page-scroll) {height:auto; max-height:none; overflow:visible}
+  .context-workbench .page-scroll {padding-right:0}
+}
+
+.screen-tabs {margin-bottom:12px}
+.context-workbench .wb-row-ellipsis {display:block; max-width:24ch; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.context-workbench td.wb-row-ellipsis {display:table-cell}
+.review-report-layout,.review-companion {display:grid; grid-template-columns:minmax(0,1fr); gap:12px; align-items:start; min-height:0; min-width:0}
+.context-workbench .review-report-layout .wb-panel {margin-bottom:0}
+.context-workbench .review-notebook textarea {height:80px; min-height:64px; max-width:100%}
+@media (min-width:1400px) {
+  .review-report-layout {grid-template-columns:minmax(0,2.7fr) minmax(268px,1fr)}
+  .review-evidence {grid-column:1/-1}
+}
+@media (min-width:1500px) {
+  /* Only the paired overview owns a second column. Standalone rankings
+     must not create an implicit grid track when the overview unmounts. */
+  .context-workbench .market-panel:has(> .mp-rankings):has(> .mp-table-section) {display:grid; grid-template-columns:minmax(290px,1fr) minmax(0,2.4fr); align-content:start; align-items:start}
+  .context-workbench .market-panel:has(> .mp-rankings):has(> .mp-table-section)>* {min-width:0; grid-column:1/-1}
+  .context-workbench .market-panel:has(> .mp-table-section)>.mp-rankings {grid-column:1; grid-template-columns:minmax(0,1fr)}
+  .context-workbench .market-panel>.mp-rankings~.mp-table-section {grid-column:2}
+}
+.context-workbench .wb-tabs {display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; max-width:100%; padding:0; border-bottom:1px solid var(--line)}
+.context-workbench .wb-tabs>button {min-height:32px; padding:4px 8px; border:0; border-radius:0; border-bottom:2px solid transparent; background:transparent; color:var(--text-2); font-size:14px}
+.context-workbench .wb-tabs>button:is(.active,[aria-pressed=true]) {border-bottom-color:var(--accent); color:var(--accent)}
+.context-workbench .review-list>button {flex:none; height:auto}
+.context-workbench .review-board .review-list>button {background:var(--surface-2); border-color:var(--line)}
+.context-workbench .review-board .review-list>button.active {background:var(--surface-2); border-color:var(--accent); box-shadow:inset 3px 0 var(--accent)}
+.context-workbench .account-live-decisions .decision-compact-row {display:grid;grid-template-columns:minmax(10em,1.2fr) minmax(5em,.65fr) minmax(0,3fr) auto;gap:12px;align-items:center}
+.context-workbench .account-live-decisions .decision-compact-row>.wb-text-button {justify-self:start; margin:0; text-align:left}
+.context-workbench .decision-compact-row>.help-tip [role=tooltip] {left:auto;right:0}
+@media(max-width:700px) {
+  .context-workbench .account-live-decisions .decision-compact-row {grid-template-columns:minmax(0,1fr) auto; gap:4px 8px}
+}
+
+/* 移动端首屏压缩：把 shell 的页眉/preamble 压到最短，让排行数据行尽快进入视口。
+   只作用于市场纵览类页面（板块/竞价/资金/情绪/监控），不碰账户、计划等工具页。 */
+@media (max-width: 700px) {
+  .context-workbench .wb-sidebar { padding: 4px 10px 0; }
+  .context-workbench .wb-brand { margin: 0 0 4px; }
+  .context-workbench .wb-brand-mark { width: 24px; height: 24px; font-size: 14px; }
+  .context-workbench .wb-nav { min-height: 36px; padding: 6px; }
+  .context-workbench .wb-topnav { padding: 0 0 4px; }
+  .context-workbench .context-bar { display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; padding:8px 12px; margin:0 -12px; overflow:visible; }
+  .context-bar .context-date {margin-left:auto}
+  .context-bar .context-clock {flex-wrap:nowrap; white-space:nowrap}
+  .context-bar .context-risk {margin-left:auto}
+  .context-bar .context-account { margin: 0; gap: 12px; flex: none; }
+  .context-bar .context-account small { display:block; font-size:12px; }
+  .context-bar .context-account b { font-size: 14px; }
+  .context-bar .context-clock time { font-size: 14px; }
+  .context-bar .context-health { padding-left: 0; border: 0; gap: 8px; }
+  .context-heading { padding: 8px 0; }
+  .context-heading .context-breadcrumb { display: none; }
+  .context-heading h1 { font-size: 17px; }
+  .context-workbench .context-heading {flex-wrap:wrap; align-items:center; gap:6px 8px}
+  .context-heading>div:first-child {flex-shrink:0; white-space:nowrap}
+  .context-heading .context-tools {display:contents}
+  .context-heading .context-tools .stock-lookup {flex:1 1 216px; min-width:0; max-width:100%}
+  .context-heading .context-tools > :is(.context-readonly,.wb-mode,.wb-button) {white-space:nowrap; flex-shrink:0}
+  .context-heading .context-tools .wb-mode {margin-left:auto}
+  .context-heading:has(.wb-mode) .stock-lookup {order:2; flex-basis:100%}
+  .context-heading:has(.wb-mode) .context-tools>button {order:3}
+  .context-heading:has(.wb-mode) .context-tools .stock-lookup:has(~button) {flex-basis:176px}
+  .context-workbench .page-frame { gap: 8px; }
+}

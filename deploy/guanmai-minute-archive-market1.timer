@@ -1,0 +1,9 @@
+[Unit]
+Description=Resume native historical minute backfill (market1)
+[Timer]
+OnCalendar=Mon..Fri *-*-* 21:00:05 Asia/Shanghai
+Persistent=true
+AccuracySec=1s
+Unit=guanmai-minute-archive@market1.service
+[Install]
+WantedBy=timers.target

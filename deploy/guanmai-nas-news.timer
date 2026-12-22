@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh NAS snapshots each minute
+
+[Timer]
+OnCalendar=*-*-* *:*:02 Asia/Shanghai
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

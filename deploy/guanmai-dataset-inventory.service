@@ -1,0 +1,14 @@
+[Unit]
+Description=Publish Guanmai's local warehouse inventory snapshot
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/guanmai-workbench/backend
+EnvironmentFile=-%h/.config/guanmai/runtime.env
+ExecStart="%h/guanmai-workbench/.venv/bin/python" -m app.datahub.inventory_job
+Nice=15
+IOSchedulingClass=idle
+TimeoutStartSec=2h
+KillSignal=SIGTERM
+SendSIGKILL=no
+UMask=0077

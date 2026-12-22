@@ -1,0 +1,11 @@
+[Unit]
+Description=Guanmai trading-day sampling reports at 10:02 and 15:02 Shanghai
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 10:02:10 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 15:02:10 Asia/Shanghai
+AccuracySec=1s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

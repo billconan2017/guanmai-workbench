@@ -1,0 +1,16 @@
+[Unit]
+Description=Guanmai dated pool concepts, distinct from retrospective evidence
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/guanmai-workbench
+EnvironmentFile=-%h/.config/guanmai/runtime.env
+Environment=TZ=Asia/Shanghai PYTHONDONTWRITEBYTECODE=1 PG_HOST=%h/.local/share/guanmai/postgres/socket PG_PORT=55440 PG_DATABASE=postgres PG_USER=%u
+ExecStart="%h/guanmai-workbench/.venv/bin/python" -B scripts/capture_concepts.py
+ExecStart="%h/guanmai-workbench/.venv/bin/python" -B scripts/concept_local_archive.py --recent 2
+UMask=0077
+Nice=10
+TimeoutStartSec=35min
+KillSignal=SIGTERM
+SendSIGKILL=no
+NoNewPrivileges=yes

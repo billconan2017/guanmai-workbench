@@ -1,0 +1,12 @@
+[Unit]
+Description=Guanmai chart campaign continuation after close
+[Timer]
+OnCalendar=Mon..Fri *-*-* 15:40:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 16:10:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 17:10:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 18:40:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 20:10:00 Asia/Shanghai
+Persistent=true
+AccuracySec=1s
+[Install]
+WantedBy=timers.target

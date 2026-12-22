@@ -1,0 +1,264 @@
+/* Shared market semantics. Text, surfaces and their subdued fills switch
+   together so the same evidence remains recognisable during historical review. */
+.context-workbench[data-context] {
+  --canvas:#eef1f7;
+  --surface:#ffffff;
+  --surface-2:#f6f8fc;
+  --surface-3:#eef2f9;
+  --line:#dbe3ef;
+  --line-soft:#e5eaf2;
+  --text:#152135;
+  --text-2:#495a71;
+  --text-3:#60718a;
+  --accent:#2563eb;
+  --accent-soft:#eaf0ff;
+  --up:#d33143;
+  --up-soft:#fdeced;
+  --down:#0f9d6b;
+  --down-soft:#e8f7f1;
+  --warn:#b7791f;
+  --warn-soft:#fdf3e3;
+  --info:#0e7490;
+  --info-soft:#e6f6f9;
+  --violet:#6d4bd8;
+  --violet-soft:#f1ecff;
+  --teal:#0f8f85;
+  --teal-soft:#e6f6f4;
+  --overlay:#c026d3;
+  --stripe:#f8fafd;
+  --section-color:var(--accent);
+  --section-soft:var(--accent-soft);
+}
+/* Daylight live desk. Charts, drawer and controls share the same foregrounds. */
+.context-workbench[data-context=live] {
+  --canvas:#e7f0f9;
+  --surface:#ffffff;
+  --surface-2:#f3f8fe;
+  --surface-3:#e6f0fb;
+  --line:#ccddef;
+  --line-soft:#e0eaf5;
+  --text:#102844;
+  --text-2:#344e6a;
+  --text-3:#536880;
+  --accent:#1158ba;
+  --accent-soft:#e0edff;
+  --up:#c5243c;
+  --up-soft:#ffedf0;
+  --down:#00754c;
+  --down-soft:#e1f6ee;
+  --warn:#965300;
+  --warn-soft:#fff1d9;
+  --info:#016988;
+  --info-soft:#def4fc;
+  --violet:#6342b8;
+  --violet-soft:#f1ecff;
+  --teal:#006f71;
+  --teal-soft:#e1f7f6;
+  --overlay:#e879f9;
+  --stripe:#f6faff;
+}
+.context-workbench[data-nav-group="盘前"],.context-workbench [data-group="盘前"] {--section-color:var(--info);--section-soft:var(--info-soft)}
+.context-workbench[data-nav-group="盘中"],.context-workbench [data-group="盘中"] {--section-color:var(--accent);--section-soft:var(--accent-soft)}
+.context-workbench[data-nav-group="盘后"],.context-workbench [data-group="盘后"] {--section-color:var(--violet);--section-soft:var(--violet-soft)}
+.context-workbench[data-nav-group="资料"],.context-workbench [data-group="资料"] {--section-color:var(--teal);--section-soft:var(--teal-soft)}
+
+.context-workbench[data-context] .context-bar {
+  background:linear-gradient(90deg,var(--canvas),var(--surface-2) 55%,var(--surface-3));
+  border-bottom-color:var(--line);
+}
+.context-workbench .context-switch {border-radius:24px;background:var(--surface);padding:2px;gap:2px}
+.context-workbench .context-switch button {border-radius:22px}
+.context-workbench .context-switch button[aria-label="实时模式"] {--mode-ink:var(--accent);--mode-bg:var(--accent-soft)}
+.context-workbench .context-switch button[aria-label="复盘模式"] {--mode-ink:var(--warn);--mode-bg:var(--warn-soft)}
+.context-workbench .context-switch button i {border-color:var(--mode-ink)}
+.context-workbench .context-switch button[aria-pressed=true] {color:var(--mode-ink);background:var(--mode-bg)}
+.context-workbench .context-switch button[aria-pressed=true] i {background:var(--mode-ink)}
+.context-workbench .wb-nav-label {color:var(--section-color)}
+.context-workbench .wb-nav svg {color:var(--section-color)}
+.context-workbench[data-context] .wb-nav.active {color:var(--section-color);background:var(--section-soft);box-shadow:inset 3px 0 var(--section-color)}
+.context-workbench .context-heading h1 {padding-inline-start:12px;border-inline-start:4px solid var(--section-color)}
+.context-workbench .context-breadcrumb {padding-inline-start:16px}
+.context-workbench .context-clock time,.context-workbench .context-account>span:first-child b {color:var(--teal)}
+.context-workbench :is(.context-readonly,.context-date>span,.forward-badge) {color:var(--violet);background:var(--violet-soft);border:1px solid color-mix(in srgb,var(--violet) 32%,transparent);border-radius:20px;padding:2px 8px}
+.context-workbench .context-risk.paused {color:var(--warn);background:var(--warn-soft);border-radius:20px;padding:2px 8px}
+.context-workbench .context-risk.paused i {background:var(--warn)}
+.context-workbench .context-health .available {background:var(--down);border-color:var(--down)}
+.context-workbench .context-health .limited {background:var(--warn);border-color:var(--warn)}
+
+.context-workbench :is(.equity-strip,.overview-positions,.session-trades,.account-stats,.account-overview,[data-panel="capital"]) {--section-color:var(--teal);--section-soft:var(--teal-soft)}
+.context-workbench :is(.mood-summary,.mood-desk,[data-panel="mood"],[data-panel="auction"]) {--section-color:var(--info);--section-soft:var(--info-soft)}
+.context-workbench :is(.blogger-review,.review-board,[data-panel="dragon"],.mp-seat-list) {--section-color:var(--violet);--section-soft:var(--violet-soft)}
+.context-workbench :is(.decision-summary,.exec-desk,.account-live-decisions) {--section-color:var(--accent);--section-soft:var(--accent-soft)}
+.context-workbench :is(.wb-panel-title,.summary-title,.mood-title,.mp-ranking>h3,.monitor-card>header) {
+  background:var(--surface-2);border-inline-start:3px solid var(--section-color);border-radius:4px;
+  padding:6px 10px; color:var(--text);
+}
+.context-workbench :is(.wb-panel-title h3,.summary-title h3,.mp-ranking>h3) {letter-spacing:.01em}
+.context-workbench :is(.summary-title,.wb-panel-title,.mood-title)>span:not(.wb-inline),
+.context-workbench .mp-tabs button small,.context-workbench .count-badge {
+  display:inline-flex;align-items:center;width:fit-content;max-width:100%;padding:1px 7px;
+  color:var(--badge-ink,var(--section-color));background:var(--badge-fill,var(--section-soft));
+  border:1px solid color-mix(in srgb,var(--badge-ink,var(--section-color)) 35%,transparent);
+  border-radius:1em;font-variant-numeric:tabular-nums;line-height:1.5;
+}
+.context-workbench :is([data-tone="up"],[data-pool="up"]) {--badge-ink:var(--up);--badge-fill:var(--up-soft)}
+.context-workbench :is([data-tone="down"],[data-pool="strong"]) {--badge-ink:var(--down);--badge-fill:var(--down-soft)}
+.context-workbench :is([data-tone="warn"],[data-pool="broken"]) {--badge-ink:var(--warn);--badge-fill:var(--warn-soft)}
+.context-workbench [data-tone="info"] {--badge-ink:var(--info);--badge-fill:var(--info-soft)}
+.context-workbench [data-tone="teal"] {--badge-ink:var(--teal);--badge-fill:var(--teal-soft)}
+.context-workbench [data-tone="violet"] {--badge-ink:var(--violet);--badge-fill:var(--violet-soft)}
+.context-workbench [data-pool]:is([data-pool="up"],[data-pool="strong"],[data-pool="broken"]) {
+  box-shadow:inset 0 -2px var(--badge-ink);color:var(--badge-ink);
+}
+.context-workbench [data-pool][aria-pressed=true] {background:var(--badge-fill,var(--accent-soft))}
+.context-workbench :is(.mp-metrics>div,.summary-market-stats>div)[data-tone] strong,
+.context-workbench .summary-market-stats>div[data-tone] dd {color:var(--badge-ink)}
+.context-workbench .market-panel .mp-metrics div {border-top:2px solid var(--badge-ink,var(--section-color))}
+.context-workbench .mp-metrics strong {color:var(--badge-ink,var(--section-color))}
+.context-workbench .market-panel .mp-stock-link:hover {color:var(--section-color)}
+.context-workbench [data-panel="dragon"] .mp-disclosure {color:var(--violet);background:var(--violet-soft)}
+.context-workbench .mp-seat-list h4 {color:var(--violet)}
+.context-workbench [data-format="money"]:not(.wb-up):not(.wb-down) {color:var(--teal)}
+.context-workbench [data-panel="dragon"] .mp-heading h2 {color:var(--violet)}
+.context-workbench :is(.status-ready,.status-local,.status-partial,.status-missing,.status-error,.status-untested,
+.status-empty,.status-retry,.status-retrying,.exec-status,.notice-state) {
+  display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;border:1px solid color-mix(in srgb,currentColor 32%,transparent);
+  font-weight:600;background:var(--surface-3);color:var(--text-3);
+}
+.context-workbench :is(.status-ready,.status-local,.exec-status.bought,.exec-status.processed,[data-state="ready"]) {background:var(--down-soft);color:var(--down)}
+.context-workbench :is(.status-partial,.status-retry,.status-retrying,.exec-status.blocked,.exec-status.rejected,.exec-status.risk,.mp-gapnote,[data-state="retry"],[data-state="partial"]) {background:var(--warn-soft);color:var(--warn)}
+.context-workbench .status-error,.context-workbench .wb-notice.error,.context-workbench [data-state="error"] {background:var(--up-soft);color:var(--up)}
+.context-workbench .mp-gapnote {padding:5px 10px;border-inline-start:3px solid var(--warn);border-radius:4px}
+.context-workbench .mp-archive-dates a {color:var(--section-color);background:var(--section-soft);padding:2px 8px;border-radius:5px}
+.context-workbench :is(.wb-up,.mp-table .positive,.mood-verdict.warm strong),
+.context-workbench .wb-table .wb-up {color:var(--up)}
+.context-workbench :is(.wb-down,.mp-table .negative,.mood-verdict.cool strong),
+.context-workbench .wb-table .wb-down {color:var(--down)}
+.context-workbench :is(.wb-amber,.exec-status.waiting) {color:var(--warn)}
+.context-workbench .summary-funnel>div {border-inline-start:2px solid var(--accent);background:var(--accent-soft)}
+.context-workbench .summary-funnel>div:nth-child(2) {border-color:var(--info);background:var(--info-soft)}
+.context-workbench .summary-funnel>div:nth-child(3) {border-color:var(--violet);background:var(--violet-soft)}
+.context-workbench .summary-funnel>div:nth-child(4) {border-color:var(--teal);background:var(--teal-soft)}
+.context-workbench .equity-strip {border-inline-start:3px solid var(--teal)}
+.context-workbench .summary-link {color:var(--section-color)}
+.context-workbench :is(.summary-position,.session-trades) .pnl-loss {border-bottom:2px dotted var(--up)}
+.context-workbench .system-monitor {--bg:var(--canvas);--warn:inherit;--info:inherit;--pass:var(--down);--block:var(--warn)}
+.context-workbench .account-stats article {border-top:2px solid var(--teal)}
+.context-workbench .account-stats article:nth-child(3) {border-top-color:var(--violet)}
+.context-workbench .account-stats article:nth-child(4) {border-top-color:var(--accent)}
+
+.context-workbench .sector-0 {--tag-color:#6ea8ff;--tag-print:#2252a6}
+.context-workbench .sector-1 {--tag-color:#46d3e6;--tag-print:#126a78}
+.context-workbench .sector-2 {--tag-color:#2fd0b4;--tag-print:#116d5d}
+.context-workbench .sector-3 {--tag-color:#57d97a;--tag-print:#297038}
+.context-workbench .sector-4 {--tag-color:#ffb445;--tag-print:#855812}
+.context-workbench .sector-5 {--tag-color:#ff8a4c;--tag-print:#9b4821}
+.context-workbench .sector-6 {--tag-color:#f472b6;--tag-print:#9a356c}
+.context-workbench .sector-7 {--tag-color:#b28dff;--tag-print:#6441a1}
+.context-workbench[data-context] .sector-tag {
+  display:inline-block;max-width:100%;padding:1px 7px;color:var(--tag-print);
+  background:color-mix(in srgb,var(--tag-color) 12%,transparent);
+  border-radius:5px;border:1px solid color-mix(in srgb,var(--tag-color) 30%,transparent);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;
+}
+.context-workbench[data-context] .sector-tag strong,.context-workbench[data-context] .sector-tag b {color:inherit}
+.context-workbench[data-context] button.sector-tag.selected {border-color:var(--tag-color);box-shadow:inset 0 -2px var(--tag-color)}
+.context-workbench[data-context] .sector-tag .mood-sector-track {background:color-mix(in srgb,var(--tag-color) 15%,transparent)}
+.context-workbench[data-context] :is(.wb-table,.plans-table,.mp-table) th {background:var(--surface-3);color:var(--text-2);font-size:12px}
+.context-workbench[data-context] :is(.wb-table,.plans-table,.mp-table) thead th button {background:transparent;color:var(--text-2)}
+.context-workbench[data-context] :is(.wb-table,.plans-table,.mp-table) tbody>tr:nth-child(even)>td {background:var(--stripe)}
+.context-workbench[data-context] :is(.wb-table,.plans-table,.mp-table) tbody>tr:hover>td {background:var(--accent-soft)}
+.context-workbench[data-context] :is(.wb-table,.plans-table,.mp-table) tr {height:40px}
+
+/* Older component background shorthands set every image layer. Keep the native
+   option picker and explicitly preserve the shared arrow and its clearance. */
+.context-workbench[data-context] select {
+  appearance:none;
+  color:var(--text);
+  background-color:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:7px;
+  background-image:linear-gradient(45deg,transparent 50%,var(--text-3) 50%),linear-gradient(135deg,var(--text-3) 50%,transparent 50%) !important;
+  background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50% !important;
+  background-size:5px 5px !important;background-repeat:no-repeat !important;
+  padding-inline:10px 27px !important;
+}
+.context-workbench[data-context] select option {background:var(--surface-2);color:var(--text)}
+.context-workbench[data-context] input[type=date] {background:var(--surface-2);border:1px solid var(--line);color:var(--text)}
+.context-workbench[data-context] :is(button,select,input[type=date],input[type=search],a[role=button]) {min-height:36px !important}
+.context-workbench[data-context] .wb-button.small {min-height:32px !important}
+.context-workbench[data-context] summary {min-height:36px;align-content:center;cursor:pointer}
+.context-workbench[data-context] :is(a[href],.plan-actions button) {display:inline-flex;align-items:center;min-height:36px}
+.context-workbench[data-context] .wb-brand {display:flex}
+.context-workbench[data-context] :is(.mp-sort,.mp-stock-link,.mp-stock,.wb-text-button) {min-height:36px}
+.context-workbench[data-context] .help-tip>button {width:36px;height:36px;min-width:36px;min-height:36px;padding:4px;border:0;background:transparent}
+.context-workbench[data-context] .help-tip>button::before {content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid currentColor;opacity:.7;pointer-events:none}
+.context-workbench[data-context] :is(button,select,a,summary,input):focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.context-workbench .context-refresh {min-height:36px}
+.context-workbench[data-context] input[type=checkbox] {appearance:none;min-width:32px;min-height:32px;margin:0;border:0;background-color:transparent;display:inline-grid;place-content:center;vertical-align:middle;cursor:pointer}
+.context-workbench[data-context] input[type=checkbox]::before {content:"";width:14px;height:14px;border:1px solid var(--text-3);border-radius:4px;background:var(--surface-2)}
+.context-workbench[data-context] input[type=checkbox]:checked::before {background:var(--accent);box-shadow:inset 0 0 0 3px var(--surface-2);border-color:var(--accent)}
+.context-workbench[data-context] .price-canvas {min-height:260px}
+.context-workbench .quote-key .ma5,.context-workbench .quote-key .key-avg {color:var(--warn)}
+.context-workbench .quote-key .ma10,.context-workbench .quote-key .key-price {color:var(--accent)}
+.context-workbench .quote-key .ma20 {color:var(--violet)}
+.context-workbench .quote-key .ma60 {color:var(--teal)}
+
+/* The text identifies the feed; the adjacent dot independently reports its
+   actual availability, including the hollow, unverified state. */
+.context-workbench .context-health>span {padding:2px 7px;border-radius:5px;font-weight:550}
+.context-workbench .context-health>span:nth-child(1) {background:var(--accent-soft);color:var(--accent)}
+.context-workbench .context-health>span:nth-child(2) {background:var(--up-soft);color:var(--up)}
+.context-workbench .context-health>span:nth-child(3) {background:var(--warn-soft);color:var(--warn)}
+.context-workbench .context-health>span:nth-child(4) {background:var(--info-soft);color:var(--info)}
+.context-workbench .context-risk {border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.context-workbench .context-risk:has(i) i {border:1px solid var(--text-2)}
+.context-workbench .context-risk.paused i {border-color:var(--warn)}
+.context-workbench .context-account small {color:var(--text-2)}
+.context-workbench .context-account>span:first-child {padding-inline-start:10px;border-inline-start:2px solid var(--teal)}
+.context-workbench .context-readonly,.context-workbench .context-date>span {border-color:var(--violet)}
+.context-workbench .context-bar .context-switch button[aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--mode-ink)}
+.context-workbench[data-context] input:not([type=hidden]):not([type=checkbox]):not([type=radio]) {min-height:36px}
+.context-workbench .system-monitor .strip-cells {height:36px}
+.context-workbench .system-monitor .strip-cell {min-height:36px}
+.context-workbench .monitor-card .monitor-title {padding:6px 10px;border-inline-start:3px solid var(--section-color);background:var(--surface-2)}
+.context-workbench .system-monitor .monitor-table tr {height:40px}
+.context-workbench .system-monitor :is(.check-item,.strip-readout,.reason-list li,.monitor-errors) {min-height:36px}
+.context-workbench .system-monitor .health-card {--section-color:var(--info)}
+.context-workbench .system-monitor .reason-card {--section-color:var(--warn)}
+.context-workbench .system-monitor .trade-card {--section-color:var(--teal)}
+.context-workbench .summary-position .pnl-loss,.context-workbench .trade-context .pnl-loss {
+  border-inline-start:2px solid var(--up);background:var(--up-soft);padding:1px 5px;
+}
+
+/* Navigation group labels are persistent landmarks. The richer tint on paper
+   keeps the groups legible even on a date with no market rows. */
+.context-workbench[data-context] .wb-nav-label {
+  width:fit-content;max-width:100%;line-height:1.55;
+  margin-inline-start:8px;padding-inline:6px;border-radius:4px;
+  background:var(--section-soft);color:var(--section-color);
+}
+.context-workbench[data-context=review] .wb-nav-label[data-group="盘前"] {background:rgba(14,116,144,.22)}
+.context-workbench[data-context=review] .wb-nav-label[data-group="盘中"] {background:rgba(37,99,235,.18)}
+.context-workbench[data-context=review] .wb-nav-label[data-group="盘后"] {background:rgba(109,75,216,.19)}
+.context-workbench[data-context=review] .wb-nav-label[data-group="资料"] {background:rgba(15,143,133,.22)}
+
+.context-workbench[data-context] .wb-button:not(.primary):not(.danger):not([data-action=write]) {
+  background:transparent;border:1px solid var(--line);color:var(--text-2)
+}
+.context-workbench[data-context] .wb-button:not(.primary):not(.danger):enabled:hover {
+  background:var(--accent-soft);color:var(--accent);border-color:var(--accent)
+}
+.context-workbench[data-context] [data-action=write] {
+  background:var(--accent);border:1px solid var(--accent);color:var(--on-accent);font-weight:600
+}
+.context-workbench[data-context] :is(.wb-button.danger,[data-action=reset]) {
+  background:var(--up-soft);border:1px solid var(--up);color:var(--up)
+}
+.context-workbench[data-context] :is(.wb-button.danger,[data-action=reset]):enabled:hover {
+  background:var(--up);color:var(--surface)
+}
+.context-workbench[data-context] .mp-table :is(th,td),.context-workbench[data-context] .monitor-table :is(th,td) {border-color:var(--line-soft)}
+.context-workbench .mood-sector-track,.context-workbench .mood-dynamic svg {color:var(--info)}
+
+.context-workbench[data-context] :is(.wb-table,.wb-metrics) .amount-value {color:var(--teal)}

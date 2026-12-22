@@ -1,0 +1,11 @@
+<template><section class="wb-panel"><div class="wb-panel-title"><div><h3>历史档案补齐 · 分月验证</h3><span>新增分钟覆盖 {{added}} 个股票日 · {{data?.complete?'本批验证完成':'尚未完成'}} · {{data?.generated_at?.slice(0,10)}}</span></div><button class="wb-button" @click="load">刷新报告</button></div><p v-if="error" class="wb-notice error">{{error}}</p><p class="wb-footnote">{{data?.note}}</p><PagedList :items="data?.segments||[]" v-slot="{rows: pageRows}"><div class="wb-table-scroll page-scroll"><table class="wb-table"><thead><tr><th>预设月份</th><th>种子股票日</th><th>原分钟覆盖 → 档案覆盖</th><th>新增覆盖</th><th>ZIP/Parquet一致</th><th>日线连续可核对</th></tr></thead><tbody><tr v-for="s in pageRows" :key="s.segment"><td>{{s.segment}}<small>{{s.complete?'完成':'处理中'}}</small></td><td>{{s.seed_count}}</td><td>{{s.coverage.sqlite_minute_seeds||0}} → {{s.coverage.archive_minute_seeds||0}}</td><td>{{s.coverage.new_minute_seeds||0}}</td><td>{{s.coverage.crosschecked_seeds||0}}</td><td>{{s.coverage.coherent_daily_seeds||0}}</td></tr></tbody></table></div></PagedList><PagedList scroll :items="data?.segments||[]" :size="6" v-slot="{rows: pageRows}"><details v-for="s in pageRows" :key="s.segment"><summary>{{s.segment}} · 价格路径与排除原因</summary><PagedList :items="s.comparisons" v-slot="{rows: pageRows}"><table class="wb-table"><thead><tr><th>确认时间</th><th>持有交易日</th><th>完整样本</th><th>上涨占比</th><th>平均价格变化</th></tr></thead><tbody><tr v-for="r in pageRows" :key="r.stage+r.hold"><td>{{r.stage}}</td><td>{{r.hold}}</td><td>{{r.count}}</td><td>{{pctPoint(r.positive_rate)}}</td><td :class="r.mean_price_change>0?'wb-up':'wb-down'">{{fmt(r.mean_price_change)}}</td></tr></tbody></table></PagedList><p class="wb-footnote" v-for="(v,k) in s.excluded" :key="k">{{k}}：{{v}}</p></details></PagedList></section></template>
+<script setup>
+import {pctPoint} from './displayText.js'
+import PagedList from './PagedList.vue'
+import {ref,computed,onMounted} from 'vue'
+import axios from 'axios'
+const data=ref(),error=ref(''),added=computed(()=>data.value?.segments?.reduce((n,s)=>n+(s.coverage.new_minute_seeds||0),0)||0)
+const fmt=v=>v==null?'—':v+'%'
+async function load(){try{data.value=(await axios.get('/api/workbench/archive-segments')).data;error.value=''}catch{error.value='分段报告暂不可读'}}
+onMounted(load)
+</script>

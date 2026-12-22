@@ -1,0 +1,8 @@
+[Unit]
+Description=Guanmai public blogger archive
+After=network-online.target
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart="%h/guanmai-workbench/.venv/bin/python" "%h/guanmai-workbench/scripts/collect_blogger.py"
+TimeoutStartSec=30min

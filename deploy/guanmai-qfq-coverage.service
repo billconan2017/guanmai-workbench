@@ -1,0 +1,12 @@
+[Unit]
+Description=Measure stock-year coverage of an active Guanmai history campaign
+ConditionPathExists=%h/.config/guanmai/qfq-campaign.env
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/guanmai-workbench
+EnvironmentFile=%h/.config/guanmai/runtime.env
+EnvironmentFile=%h/.config/guanmai/qfq-campaign.env
+ExecStart="%h/guanmai-workbench/.venv/bin/python" scripts/audit_qfq_year.py --end ${QFQ_END} --output ${QFQ_OUTPUT}/F-年度进度.json
+Nice=10
+UMask=0077

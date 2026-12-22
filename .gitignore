@@ -1,0 +1,75 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 环境变量 / 密钥
+.env
+.env.*
+!.env.example
+
+# Node / 前端
+node_modules/
+dist/
+.vite/
+*.local
+
+# 数据 / 数据库
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+data/
+
+# 日志
+*.log
+logs/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# 一次性本机迁移脚本（含本机绝对路径，不公开）
+backend/scripts/import_historical.py
+
+# Keep local credentials, raw data, logs and generated reports private
+*.env
+*.env.*
+!*.env.example
+!.env.example
+*.pem
+*.p12
+*.key
+*.dump
+*.sql.gz
+*.db-*
+*.sqlite*
+*.parquet
+*.pickle
+*.pkl
+*.csv
+*.jsonl
+*.zip
+*.tar.gz
+*.xlsx
+*.log.*
+*.har
+*.pid
+*.credentials
+*.secrets
+*.token
+private/
+snapshots/
+warehouse/
+backups/
+exports/
+.cache/

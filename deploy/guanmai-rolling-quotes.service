@@ -1,0 +1,17 @@
+[Unit]
+Description=Guanmai metered continuous exchange-session quotes
+After=guanmai-workbench.service
+
+[Service]
+Type=exec
+WorkingDirectory=%h/guanmai-workbench
+EnvironmentFile=%h/.config/guanmai/runtime.env
+Environment=PG_HOST=%h/.local/share/guanmai/postgres/socket PG_PORT=55440 PG_DATABASE=postgres
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart="%h/guanmai-workbench/.venv/bin/python" -B -u scripts/rolling_continuous.py
+TimeoutStartSec=infinity
+KillSignal=SIGTERM
+SendSIGKILL=no
+UMask=0077
+Nice=5
+

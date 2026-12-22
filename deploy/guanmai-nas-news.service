@@ -1,0 +1,13 @@
+[Unit]
+Description=Guanmai NAS finance and hot boards
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/guanmai-workbench
+EnvironmentFile=%h/.config/guanmai/nas-news.env
+Environment=PYTHONPATH=backend
+ExecStart=%h/guanmai-workbench/.venv/bin/python -B scripts/nas_news.py
+UMask=0077
+NoNewPrivileges=true
+Nice=10
+TimeoutStartSec=55

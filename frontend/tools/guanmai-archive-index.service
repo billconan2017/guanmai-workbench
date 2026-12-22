@@ -1,0 +1,7 @@
+[Unit]
+Description=Publish Guanmai's available archive dates as a frontend asset
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/guanmai-workbench/frontend
+ExecStart=/usr/bin/node tools/archiveIndex.mjs

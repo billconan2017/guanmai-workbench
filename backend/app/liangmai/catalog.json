@@ -1,0 +1,3304 @@
+{
+  "source": "https://liangmai.pro/docs",
+  "retrieved": "2026-09-17",
+  "verified": "2026-12-09",
+  "endpoints": {
+    "basic_stock_list": {
+      "params": {},
+      "category": "基础列表与交易日历"
+    },
+    "basic_hs_list": {
+      "params": {},
+      "category": "基础列表与交易日历"
+    },
+    "basic_ipo_calendar": {
+      "params": {},
+      "category": "基础列表与交易日历"
+    },
+    "sector_catalog": {
+      "params": {},
+      "category": "板块与概念"
+    },
+    "sector_members": {
+      "params": {
+        "sector_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "板块与概念"
+    },
+    "sector_of_stock": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "板块与概念"
+    },
+    "basic_index_list": {
+      "params": {},
+      "category": "基础列表与交易日历"
+    },
+    "basic_bj_stock_list": {
+      "params": {},
+      "category": "基础列表与交易日历"
+    },
+    "basic_bj_index_list": {
+      "params": {},
+      "category": "基础列表与交易日历"
+    },
+    "basic_hk_stock_list": {
+      "params": {},
+      "category": "基础列表与交易日历"
+    },
+    "basic_kc_stock_list": {
+      "params": {},
+      "category": "基础列表与交易日历"
+    },
+    "basic_fund_list": {
+      "params": {},
+      "category": "基础列表与交易日历"
+    },
+    "basic_etf_list": {
+      "params": {},
+      "category": "基础列表与交易日历"
+    },
+    "stockpool_limit_up": {
+      "params": {
+        "trade_date": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "category": "股池"
+    },
+    "stockpool_limit_down": {
+      "params": {
+        "trade_date": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "category": "股池"
+    },
+    "stockpool_strong": {
+      "params": {
+        "trade_date": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "category": "股池"
+    },
+    "stockpool_subnew": {
+      "params": {
+        "trade_date": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "category": "股池"
+    },
+    "stockpool_broken_board": {
+      "params": {
+        "trade_date": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "category": "股池"
+    },
+    "corp_profile": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "公司资料（基本面）"
+    },
+    "corp_index_membership": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "公司资料（基本面）"
+    },
+    "corp_exec_history": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "公司资料（基本面）"
+    },
+    "corp_board_history": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "公司资料（基本面）"
+    },
+    "corp_supervisor_history": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "公司资料（基本面）"
+    },
+    "corp_dividend": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "公司资料（基本面）"
+    },
+    "corp_issue": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "公司资料（基本面）"
+    },
+    "corp_unlock": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "公司资料（基本面）"
+    },
+    "corp_quarter_profit": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "公司资料（基本面）"
+    },
+    "corp_quarter_cashflow": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "公司资料（基本面）"
+    },
+    "corp_forecast": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "公司资料（基本面）"
+    },
+    "corp_finance_metrics": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "公司资料（基本面）"
+    },
+    "corp_top10_holders": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "公司资料（基本面）"
+    },
+    "corp_top10_float_holders": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "公司资料（基本面）"
+    },
+    "corp_holder_trend": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "公司资料（基本面）"
+    },
+    "corp_fund_holdings": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "公司资料（基本面）"
+    },
+    "market_quote": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "实时行情与盘口"
+    },
+    "market_tick_today": {
+      "params": {
+        "code": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "category": "实时行情与盘口"
+    },
+    "market_tick_history": {
+      "params": {
+        "trade_date": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        },
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "实时行情与盘口"
+    },
+    "market_tick_bj_today": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "实时行情与盘口"
+    },
+    "market_tick_bj_history": {
+      "params": {
+        "trade_date": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        },
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "实时行情与盘口"
+    },
+    "market_quote_multi": {
+      "params": {
+        "stock_codes": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "实时行情与盘口"
+    },
+    "market_quote_pro": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "实时行情与盘口"
+    },
+    "market_five": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "实时行情与盘口"
+    },
+    "flow_stock_history": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "资金流向"
+    },
+    "kline_latest": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "interval": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "1",
+            "5",
+            "15",
+            "30",
+            "60",
+            "d",
+            "w",
+            "m",
+            "y"
+          ],
+          "default": "d"
+        },
+        "cq": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "n",
+            "f",
+            "b",
+            "fr",
+            "br"
+          ],
+          "default": "n"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "K线与分时"
+    },
+    "kline_history": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "interval": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "1",
+            "5",
+            "15",
+            "30",
+            "60",
+            "d",
+            "w",
+            "m",
+            "y"
+          ],
+          "default": "d"
+        },
+        "cq": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "n",
+            "f",
+            "b",
+            "fr",
+            "br"
+          ],
+          "default": "n"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "K线与分时"
+    },
+    "kline_stop_price_history": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "K线与分时"
+    },
+    "market_indicator": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "实时行情与盘口"
+    },
+    "basic_stock_instrument": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "基础列表与交易日历"
+    },
+    "finance_balance_sheet": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "财务报表"
+    },
+    "finance_income_statement": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "财务报表"
+    },
+    "finance_cashflow_statement": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "财务报表"
+    },
+    "finance_per_share_index": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "财务报表"
+    },
+    "finance_capital_structure": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "财务报表"
+    },
+    "finance_top10_holders": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "财务报表"
+    },
+    "finance_top10_float_holders": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "财务报表"
+    },
+    "finance_holder_counts": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "财务报表"
+    },
+    "indicator_macd": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "interval": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "5",
+            "15",
+            "30",
+            "60",
+            "d",
+            "w",
+            "m",
+            "y"
+          ],
+          "default": "d"
+        },
+        "cq": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "n",
+            "f",
+            "b",
+            "fr",
+            "br"
+          ],
+          "default": "n"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "技术指标"
+    },
+    "indicator_ma": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "interval": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "5",
+            "15",
+            "30",
+            "60",
+            "d",
+            "w",
+            "m",
+            "y"
+          ],
+          "default": "d"
+        },
+        "cq": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "n",
+            "f",
+            "b",
+            "fr",
+            "br"
+          ],
+          "default": "n"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "技术指标"
+    },
+    "indicator_boll": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "interval": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "5",
+            "15",
+            "30",
+            "60",
+            "d",
+            "w",
+            "m",
+            "y"
+          ],
+          "default": "d"
+        },
+        "cq": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "n",
+            "f",
+            "b",
+            "fr",
+            "br"
+          ],
+          "default": "n"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "技术指标"
+    },
+    "indicator_kdj": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "interval": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "5",
+            "15",
+            "30",
+            "60",
+            "d",
+            "w",
+            "m",
+            "y"
+          ],
+          "default": "d"
+        },
+        "cq": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "n",
+            "f",
+            "b",
+            "fr",
+            "br"
+          ],
+          "default": "n"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "技术指标"
+    },
+    "indicator_ma_legacy": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "interval": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "1",
+            "5",
+            "15",
+            "30",
+            "60",
+            "d",
+            "w",
+            "m",
+            "y"
+          ],
+          "default": "d"
+        },
+        "cq": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "n",
+            "f",
+            "b",
+            "fr",
+            "br"
+          ],
+          "default": "n"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "技术指标"
+    },
+    "idx_realtime": {
+      "params": {
+        "index_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "指数行情"
+    },
+    "idx_bars_latest": {
+      "params": {
+        "index_full": {
+          "required": true,
+          "type": "string"
+        },
+        "interval": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "1",
+            "5",
+            "15",
+            "30",
+            "60",
+            "d",
+            "w",
+            "m",
+            "y"
+          ],
+          "default": "d"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "指数行情"
+    },
+    "idx_bars_history": {
+      "params": {
+        "index_full": {
+          "required": true,
+          "type": "string"
+        },
+        "interval": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "1",
+            "5",
+            "15",
+            "30",
+            "60",
+            "d",
+            "w",
+            "m",
+            "y"
+          ],
+          "default": "d"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "指数行情"
+    },
+    "idx_macd": {
+      "params": {
+        "index_code": {
+          "required": true,
+          "type": "string"
+        },
+        "interval": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "1",
+            "5",
+            "15",
+            "30",
+            "60",
+            "d",
+            "w",
+            "m",
+            "y"
+          ],
+          "default": "d"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "指数行情"
+    },
+    "idx_ma": {
+      "params": {
+        "index_code": {
+          "required": true,
+          "type": "string"
+        },
+        "interval": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "1",
+            "5",
+            "15",
+            "30",
+            "60",
+            "d",
+            "w",
+            "m",
+            "y"
+          ],
+          "default": "d"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "指数行情"
+    },
+    "idx_boll": {
+      "params": {
+        "index_code": {
+          "required": true,
+          "type": "string"
+        },
+        "interval": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "1",
+            "5",
+            "15",
+            "30",
+            "60",
+            "d",
+            "w",
+            "m",
+            "y"
+          ],
+          "default": "d"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "指数行情"
+    },
+    "idx_kdj": {
+      "params": {
+        "index_code": {
+          "required": true,
+          "type": "string"
+        },
+        "interval": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "1",
+            "5",
+            "15",
+            "30",
+            "60",
+            "d",
+            "w",
+            "m",
+            "y"
+          ],
+          "default": "d"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "指数行情"
+    },
+    "market_bj_quote": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "多市场行情（京/港/科创/基金）"
+    },
+    "market_bj_five": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "多市场行情（京/港/科创/基金）"
+    },
+    "market_hk_quote": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "多市场行情（京/港/科创/基金）"
+    },
+    "market_hk_five": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "多市场行情（京/港/科创/基金）"
+    },
+    "market_kc_quote": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "多市场行情（京/港/科创/基金）"
+    },
+    "market_kc_five": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "多市场行情（京/港/科创/基金）"
+    },
+    "market_fund_quote": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "多市场行情（京/港/科创/基金）"
+    },
+    "market_snapshot_all": {
+      "params": {},
+      "category": "实时行情与盘口"
+    },
+    "sector_index_list": {
+      "params": {},
+      "category": "板块与概念"
+    },
+    "sector_primary_list": {
+      "params": {},
+      "category": "板块与概念"
+    },
+    "sector_detail_list": {
+      "params": {
+        "sector_name": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "板块与概念"
+    },
+    "basic_trade_calendar": {
+      "params": {
+        "year": {
+          "required": true,
+          "type": "integer"
+        }
+      },
+      "category": "基础列表与交易日历"
+    },
+    "market_quote_all": {
+      "params": {},
+      "category": "实时行情与盘口"
+    },
+    "kline_vip_history": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "interval": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "1",
+            "5",
+            "15",
+            "30",
+            "60",
+            "d",
+            "w",
+            "m",
+            "y"
+          ],
+          "default": "d"
+        },
+        "cq": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "n",
+            "f",
+            "b",
+            "fr",
+            "br"
+          ],
+          "default": "n"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "K线与分时"
+    },
+    "market_limit_perf": {
+      "params": {
+        "stock_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "实时行情与盘口"
+    },
+    "auction_limit_perf": {
+      "params": {
+        "stock_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "集合竞价与抢筹"
+    },
+    "announcement_interactive_qa": {
+      "params": {
+        "stock_code": {
+          "required": true,
+          "type": "string"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "公告与互动"
+    },
+    "announcement_list": {
+      "params": {
+        "stock_code": {
+          "required": true,
+          "type": "string"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "公告与互动"
+    },
+    "trade_daily_tips": {
+      "params": {},
+      "category": "交易提示"
+    },
+    "trade_margin_total": {
+      "params": {},
+      "category": "交易提示"
+    },
+    "trade_margin_detail": {
+      "params": {},
+      "category": "交易提示"
+    },
+    "trade_block_deal": {
+      "params": {},
+      "category": "交易提示"
+    },
+    "trade_unlock": {
+      "params": {},
+      "category": "交易提示"
+    },
+    "trade_ipo_profit": {
+      "params": {},
+      "category": "交易提示"
+    },
+    "trade_dividend_history": {
+      "params": {},
+      "category": "交易提示"
+    },
+    "lhb_daily_detail": {
+      "params": {},
+      "category": "龙虎榜、席位与游资"
+    },
+    "lhb_stock_stat": {
+      "params": {
+        "days": {
+          "required": true,
+          "type": "integer"
+        }
+      },
+      "category": "龙虎榜、席位与游资"
+    },
+    "lhb_branch_stat": {
+      "params": {
+        "days": {
+          "required": true,
+          "type": "integer"
+        }
+      },
+      "category": "龙虎榜、席位与游资"
+    },
+    "lhb_institution_track": {
+      "params": {
+        "days": {
+          "required": true,
+          "type": "integer"
+        }
+      },
+      "category": "龙虎榜、席位与游资"
+    },
+    "lhb_institution_detail": {
+      "params": {},
+      "category": "龙虎榜、席位与游资"
+    },
+    "monitor_stage_high_low": {
+      "params": {},
+      "category": "盘中监控与涨跌排名"
+    },
+    "monitor_new_high": {
+      "params": {},
+      "category": "盘中监控与涨跌排名"
+    },
+    "monitor_new_low": {
+      "params": {},
+      "category": "盘中监控与涨跌排名"
+    },
+    "monitor_turnover_surge": {
+      "params": {},
+      "category": "盘中监控与涨跌排名"
+    },
+    "monitor_turnover_slump": {
+      "params": {},
+      "category": "盘中监控与涨跌排名"
+    },
+    "monitor_volume_surge_days": {
+      "params": {},
+      "category": "盘中监控与涨跌排名"
+    },
+    "monitor_volume_slump_days": {
+      "params": {},
+      "category": "盘中监控与涨跌排名"
+    },
+    "monitor_rise_days": {
+      "params": {},
+      "category": "盘中监控与涨跌排名"
+    },
+    "monitor_fall_days": {
+      "params": {},
+      "category": "盘中监控与涨跌排名"
+    },
+    "monitor_week_change_rank": {
+      "params": {},
+      "category": "盘中监控与涨跌排名"
+    },
+    "monitor_month_change_rank": {
+      "params": {},
+      "category": "盘中监控与涨跌排名"
+    },
+    "monitor_week_strong": {
+      "params": {},
+      "category": "盘中监控与涨跌排名"
+    },
+    "monitor_month_strong": {
+      "params": {},
+      "category": "盘中监控与涨跌排名"
+    },
+    "monitor_float_cap_rank": {
+      "params": {},
+      "category": "盘中监控与涨跌排名"
+    },
+    "monitor_pe_rank": {
+      "params": {},
+      "category": "盘中监控与涨跌排名"
+    },
+    "monitor_pb_rank": {
+      "params": {},
+      "category": "盘中监控与涨跌排名"
+    },
+    "monitor_roe_rank": {
+      "params": {},
+      "category": "盘中监控与涨跌排名"
+    },
+    "rank_profit_ability": {
+      "params": {
+        "year": {
+          "required": true,
+          "type": "integer"
+        },
+        "quarter": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      },
+      "category": "财务业绩排行"
+    },
+    "rank_operation_ability": {
+      "params": {
+        "year": {
+          "required": true,
+          "type": "integer"
+        },
+        "quarter": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      },
+      "category": "财务业绩排行"
+    },
+    "rank_growth_ability": {
+      "params": {
+        "year": {
+          "required": true,
+          "type": "integer"
+        },
+        "quarter": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      },
+      "category": "财务业绩排行"
+    },
+    "rank_solvency": {
+      "params": {
+        "year": {
+          "required": true,
+          "type": "integer"
+        },
+        "quarter": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      },
+      "category": "财务业绩排行"
+    },
+    "rank_cashflow": {
+      "params": {
+        "year": {
+          "required": true,
+          "type": "integer"
+        },
+        "quarter": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      },
+      "category": "财务业绩排行"
+    },
+    "rank_report": {
+      "params": {
+        "year": {
+          "required": true,
+          "type": "integer"
+        },
+        "quarter": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      },
+      "category": "财务业绩排行"
+    },
+    "rank_forecast": {
+      "params": {
+        "year": {
+          "required": true,
+          "type": "integer"
+        },
+        "quarter": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      },
+      "category": "财务业绩排行"
+    },
+    "rank_express": {
+      "params": {
+        "year": {
+          "required": true,
+          "type": "integer"
+        },
+        "quarter": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      },
+      "category": "财务业绩排行"
+    },
+    "rank_profit_breakdown": {
+      "params": {},
+      "category": "财务业绩排行"
+    },
+    "holding_institution_summary": {
+      "params": {
+        "year": {
+          "required": true,
+          "type": "integer"
+        },
+        "quarter": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      },
+      "category": "机构持仓"
+    },
+    "holding_fund": {
+      "params": {
+        "year": {
+          "required": true,
+          "type": "integer"
+        },
+        "quarter": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      },
+      "category": "机构持仓"
+    },
+    "holding_social_security": {
+      "params": {
+        "year": {
+          "required": true,
+          "type": "integer"
+        },
+        "quarter": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      },
+      "category": "机构持仓"
+    },
+    "holding_qfii": {
+      "params": {
+        "year": {
+          "required": true,
+          "type": "integer"
+        },
+        "quarter": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      },
+      "category": "机构持仓"
+    },
+    "sector_csrc_industry": {
+      "params": {},
+      "category": "板块与概念"
+    },
+    "sector_concept_list": {
+      "params": {},
+      "category": "板块与概念"
+    },
+    "flow_net_inflow_rank": {
+      "params": {},
+      "category": "资金流向"
+    },
+    "flow_net_inflow_rate_rank": {
+      "params": {},
+      "category": "资金流向"
+    },
+    "flow_main_inflow_rank": {
+      "params": {},
+      "category": "资金流向"
+    },
+    "flow_main_inflow_rate_rank": {
+      "params": {},
+      "category": "资金流向"
+    },
+    "flow_retail_inflow_rank": {
+      "params": {},
+      "category": "资金流向"
+    },
+    "flow_retail_inflow_rate_rank": {
+      "params": {},
+      "category": "资金流向"
+    },
+    "flow_csrc_industry": {
+      "params": {},
+      "category": "资金流向"
+    },
+    "flow_sector_map": {
+      "params": {},
+      "category": "资金流向"
+    },
+    "flow_stock_stage_overview": {
+      "params": {},
+      "category": "资金流向"
+    },
+    "flow_stock_stage": {
+      "params": {
+        "days": {
+          "required": true,
+          "type": "integer"
+        }
+      },
+      "category": "资金流向"
+    },
+    "flow_main_consecutive": {
+      "params": {},
+      "category": "资金流向"
+    },
+    "northbound_flow_overview": {
+      "params": {},
+      "category": "北向/南向资金（沪深港通）"
+    },
+    "northbound_north_trend": {
+      "params": {
+        "jd": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "1",
+            "6",
+            "12",
+            "all"
+          ]
+        }
+      },
+      "category": "北向/南向资金（沪深港通）"
+    },
+    "northbound_south_trend": {
+      "params": {
+        "jd": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "1",
+            "6",
+            "12",
+            "all"
+          ]
+        }
+      },
+      "category": "北向/南向资金（沪深港通）"
+    },
+    "northbound_north_history": {
+      "params": {},
+      "category": "北向/南向资金（沪深港通）"
+    },
+    "northbound_south_history": {
+      "params": {},
+      "category": "北向/南向资金（沪深港通）"
+    },
+    "northbound_sh_component": {
+      "params": {},
+      "category": "北向/南向资金（沪深港通）"
+    },
+    "northbound_sz_component": {
+      "params": {},
+      "category": "北向/南向资金（沪深港通）"
+    },
+    "northbound_hk_component_sh": {
+      "params": {},
+      "category": "北向/南向资金（沪深港通）"
+    },
+    "northbound_hk_component_sz": {
+      "params": {},
+      "category": "北向/南向资金（沪深港通）"
+    },
+    "northbound_ah_premium": {
+      "params": {},
+      "category": "北向/南向资金（沪深港通）"
+    },
+    "northbound_sh_top10": {
+      "params": {},
+      "category": "北向/南向资金（沪深港通）"
+    },
+    "northbound_sz_top10": {
+      "params": {},
+      "category": "北向/南向资金（沪深港通）"
+    },
+    "northbound_hk_top10_sh": {
+      "params": {},
+      "category": "北向/南向资金（沪深港通）"
+    },
+    "northbound_hk_top10_sz": {
+      "params": {},
+      "category": "北向/南向资金（沪深港通）"
+    },
+    "northbound_north_rank": {
+      "params": {
+        "zq": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "d",
+            "3",
+            "5",
+            "10",
+            "m",
+            "q",
+            "y"
+          ]
+        }
+      },
+      "category": "北向/南向资金（沪深港通）"
+    },
+    "northbound_sh_rank": {
+      "params": {
+        "zq": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "d",
+            "3",
+            "5",
+            "10",
+            "m",
+            "q",
+            "y"
+          ]
+        }
+      },
+      "category": "北向/南向资金（沪深港通）"
+    },
+    "northbound_sz_rank": {
+      "params": {
+        "zq": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "d",
+            "3",
+            "5",
+            "10",
+            "m",
+            "q",
+            "y"
+          ]
+        }
+      },
+      "category": "北向/南向资金（沪深港通）"
+    },
+    "northbound_sh_history": {
+      "params": {},
+      "category": "北向/南向资金（沪深港通）"
+    },
+    "northbound_sz_history": {
+      "params": {},
+      "category": "北向/南向资金（沪深港通）"
+    },
+    "northbound_hk_history_sh": {
+      "params": {},
+      "category": "北向/南向资金（沪深港通）"
+    },
+    "northbound_hk_history_sz": {
+      "params": {},
+      "category": "北向/南向资金（沪深港通）"
+    },
+    "bond_list": {
+      "params": {},
+      "category": "可转债"
+    },
+    "bond_comparison": {
+      "params": {},
+      "category": "可转债"
+    },
+    "bond_quote": {
+      "params": {},
+      "category": "可转债"
+    },
+    "idx_bj_realtime": {
+      "params": {
+        "index_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "指数行情"
+    },
+    "market_bj_kline": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "interval": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "5",
+            "15",
+            "30",
+            "60",
+            "d",
+            "w",
+            "m",
+            "y"
+          ],
+          "default": "d"
+        },
+        "cq": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "n",
+            "f",
+            "b",
+            "fr",
+            "br"
+          ],
+          "default": "n"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "多市场行情（京/港/科创/基金）"
+    },
+    "finance_bj_balance_sheet": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "财务报表"
+    },
+    "finance_bj_income_statement": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "财务报表"
+    },
+    "finance_bj_cashflow_statement": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "财务报表"
+    },
+    "finance_bj_per_share_index": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "财务报表"
+    },
+    "finance_bj_capital_structure": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "财务报表"
+    },
+    "finance_bj_top10_holders": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "财务报表"
+    },
+    "finance_bj_top10_float_holders": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "财务报表"
+    },
+    "finance_bj_holder_counts": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "财务报表"
+    },
+    "indicator_bj_macd": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "interval": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "5",
+            "15",
+            "30",
+            "60",
+            "d",
+            "w",
+            "m",
+            "y"
+          ],
+          "default": "d"
+        },
+        "cq": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "n",
+            "f",
+            "b",
+            "fr",
+            "br"
+          ],
+          "default": "n"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "技术指标"
+    },
+    "indicator_bj_ma": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "interval": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "5",
+            "15",
+            "30",
+            "60",
+            "d",
+            "w",
+            "m",
+            "y"
+          ],
+          "default": "d"
+        },
+        "cq": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "n",
+            "f",
+            "b",
+            "fr",
+            "br"
+          ],
+          "default": "n"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "技术指标"
+    },
+    "indicator_bj_boll": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "interval": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "5",
+            "15",
+            "30",
+            "60",
+            "d",
+            "w",
+            "m",
+            "y"
+          ],
+          "default": "d"
+        },
+        "cq": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "n",
+            "f",
+            "b",
+            "fr",
+            "br"
+          ],
+          "default": "n"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "技术指标"
+    },
+    "indicator_bj_kdj": {
+      "params": {
+        "full_code": {
+          "required": true,
+          "type": "string"
+        },
+        "interval": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "5",
+            "15",
+            "30",
+            "60",
+            "d",
+            "w",
+            "m",
+            "y"
+          ],
+          "default": "d"
+        },
+        "cq": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "n",
+            "f",
+            "b",
+            "fr",
+            "br"
+          ],
+          "default": "n"
+        },
+        "st": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "et": {
+          "required": false,
+          "type": "string",
+          "format": "date"
+        },
+        "lt": {
+          "required": false,
+          "type": "integer"
+        }
+      },
+      "category": "技术指标"
+    },
+    "fund_list": {
+      "params": {},
+      "category": "基金数据"
+    },
+    "fund_valuation_list": {
+      "params": {},
+      "category": "基金数据"
+    },
+    "fund_intraday_valuation": {
+      "params": {
+        "fund_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "基金数据"
+    },
+    "fund_closed_list": {
+      "params": {},
+      "category": "基金数据"
+    },
+    "fund_etf_list": {
+      "params": {},
+      "category": "基金数据"
+    },
+    "fund_lof_list": {
+      "params": {},
+      "category": "基金数据"
+    },
+    "fund_kline_latest": {
+      "params": {
+        "fund_code": {
+          "required": true,
+          "type": "string"
+        },
+        "interval": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "Day",
+            "Week",
+            "Month",
+            "dn"
+          ],
+          "default": "Day"
+        }
+      },
+      "category": "基金数据"
+    },
+    "fund_kline_history": {
+      "params": {
+        "fund_code": {
+          "required": true,
+          "type": "string"
+        },
+        "interval": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "Day",
+            "Week",
+            "Month",
+            "dn"
+          ],
+          "default": "Day"
+        }
+      },
+      "category": "基金数据"
+    },
+    "fund_ma_latest": {
+      "params": {
+        "fund_code": {
+          "required": true,
+          "type": "string"
+        },
+        "interval": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "Day",
+            "Week",
+            "Month",
+            "dn"
+          ],
+          "default": "Day"
+        }
+      },
+      "category": "基金数据"
+    },
+    "fund_ma_history": {
+      "params": {
+        "fund_code": {
+          "required": true,
+          "type": "string"
+        },
+        "interval": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "Day",
+            "Week",
+            "Month",
+            "dn"
+          ],
+          "default": "Day"
+        }
+      },
+      "category": "基金数据"
+    },
+    "fund_profile": {
+      "params": {
+        "fund_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "基金数据"
+    },
+    "fund_nav_history": {
+      "params": {
+        "fund_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "基金数据"
+    },
+    "fund_stock_holding": {
+      "params": {
+        "fund_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "基金数据"
+    },
+    "fund_bond_holding": {
+      "params": {
+        "fund_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "基金数据"
+    },
+    "fund_nav_rank_open": {
+      "params": {},
+      "category": "基金数据"
+    },
+    "fund_nav_rank_open_yield": {
+      "params": {},
+      "category": "基金数据"
+    },
+    "fund_nav_rank_closed": {
+      "params": {},
+      "category": "基金数据"
+    },
+    "fund_perf_rank_open": {
+      "params": {},
+      "category": "基金数据"
+    },
+    "fund_perf_rank_closed": {
+      "params": {},
+      "category": "基金数据"
+    },
+    "fund_perf_rank_graded": {
+      "params": {},
+      "category": "基金数据"
+    },
+    "fund_dividend_open": {
+      "params": {},
+      "category": "基金数据"
+    },
+    "fund_dividend_closed": {
+      "params": {},
+      "category": "基金数据"
+    },
+    "fund_dividend_graded": {
+      "params": {},
+      "category": "基金数据"
+    },
+    "fund_scale_open": {
+      "params": {},
+      "category": "基金数据"
+    },
+    "fund_scale_closed": {
+      "params": {},
+      "category": "基金数据"
+    },
+    "fund_scale_graded": {
+      "params": {},
+      "category": "基金数据"
+    },
+    "fund_heavy_holding": {
+      "params": {
+        "report_period": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "基金数据"
+    },
+    "fund_heavy_holding_change": {
+      "params": {
+        "report_period": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "基金数据"
+    },
+    "fund_distributor": {
+      "params": {},
+      "category": "基金数据"
+    },
+    "factors_categories": {
+      "params": {},
+      "category": "因子"
+    },
+    "factors_valuation": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "因子"
+    },
+    "factors_quality": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "因子"
+    },
+    "factors_growth": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "因子"
+    },
+    "factors_momentum": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "因子"
+    },
+    "factors_capital": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "因子"
+    },
+    "factors_signal": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "因子"
+    },
+    "factors_risk": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "因子"
+    },
+    "factors_dividend": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "因子"
+    },
+    "factors_scale": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "因子"
+    },
+    "factors_sentiment": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "因子"
+    },
+    "factors_all": {
+      "params": {
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "因子"
+    },
+    "factors_rank": {
+      "params": {
+        "factor_id": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "因子"
+    },
+    "factors_top": {
+      "params": {
+        "factor_id": {
+          "required": true,
+          "type": "string"
+        },
+        "n": {
+          "required": true,
+          "type": "integer"
+        }
+      },
+      "category": "因子"
+    },
+    "factors_history": {
+      "params": {
+        "factor_id": {
+          "required": true,
+          "type": "string"
+        },
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "因子"
+    },
+    "factors_percentile": {
+      "params": {
+        "factor_id": {
+          "required": true,
+          "type": "string"
+        },
+        "ts_code": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "因子"
+    },
+    "lhb_daily": {
+      "params": {
+        "date": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "category": "龙虎榜、席位与游资"
+    },
+    "lhb_trader_record_history": {
+      "params": {
+        "yzmc": {
+          "required": true,
+          "type": "string"
+        },
+        "date": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "category": "龙虎榜、席位与游资"
+    },
+    "lhb_stock_trader_records": {
+      "params": {
+        "code": {
+          "required": true,
+          "type": "string"
+        },
+        "startDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        },
+        "endDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "category": "龙虎榜、席位与游资"
+    },
+    "lhb_trader_records": {
+      "params": {
+        "date": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "category": "龙虎榜、席位与游资"
+    },
+    "lhb_trader_names": {
+      "params": {},
+      "category": "龙虎榜、席位与游资"
+    },
+    "auction_morning_sector": {
+      "params": {
+        "startDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        },
+        "endDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        },
+        "type": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "集合竞价与抢筹"
+    },
+    "auction_morning_sector_pro": {
+      "params": {
+        "tradeDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "category": "集合竞价与抢筹"
+    },
+    "auction_morning_sector_members_pro": {
+      "params": {
+        "tradeDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        },
+        "bkCode": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "集合竞价与抢筹"
+    },
+    "auction_morning_sector_members": {
+      "params": {
+        "startDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        },
+        "endDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        },
+        "bkCode": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "集合竞价与抢筹"
+    },
+    "auction_morning_grab_amount": {
+      "params": {
+        "tradeDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        },
+        "period": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "0",
+            "1"
+          ]
+        },
+        "type": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      },
+      "category": "集合竞价与抢筹"
+    },
+    "auction_morning_grab_turnover": {
+      "params": {
+        "tradeDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        },
+        "period": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "0",
+            "1"
+          ]
+        },
+        "type": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "default": "2"
+        }
+      },
+      "category": "集合竞价与抢筹"
+    },
+    "auction_morning_grab_open": {
+      "params": {
+        "tradeDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        },
+        "period": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "0",
+            "1"
+          ]
+        },
+        "type": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "default": "3"
+        }
+      },
+      "category": "集合竞价与抢筹"
+    },
+    "auction_morning_grab_change": {
+      "params": {
+        "tradeDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        },
+        "period": {
+          "required": true,
+          "type": "string",
+          "enum": [
+            "0",
+            "1"
+          ]
+        },
+        "type": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "default": "4"
+        }
+      },
+      "category": "集合竞价与抢筹"
+    },
+    "auction_tail_grab_amount": {
+      "params": {
+        "tradeDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        },
+        "period": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "0",
+            "1"
+          ],
+          "default": "1"
+        },
+        "type": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "default": "1"
+        }
+      },
+      "category": "集合竞价与抢筹"
+    },
+    "auction_tail_grab_turnover": {
+      "params": {
+        "tradeDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        },
+        "period": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "0",
+            "1"
+          ],
+          "default": "1"
+        },
+        "type": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "default": "2"
+        }
+      },
+      "category": "集合竞价与抢筹"
+    },
+    "auction_tail_grab_close": {
+      "params": {
+        "tradeDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        },
+        "period": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "0",
+            "1"
+          ],
+          "default": "1"
+        },
+        "type": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "default": "3"
+        }
+      },
+      "category": "集合竞价与抢筹"
+    },
+    "auction_tail_grab_change": {
+      "params": {
+        "tradeDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        },
+        "period": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "0",
+            "1"
+          ],
+          "default": "1"
+        },
+        "type": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "default": "4"
+        }
+      },
+      "category": "集合竞价与抢筹"
+    },
+    "auction_one_word_limit": {
+      "params": {
+        "tradeDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "category": "集合竞价与抢筹"
+    },
+    "basic_st_list": {
+      "params": {},
+      "category": "基础列表与交易日历"
+    },
+    "sector_concept_code": {
+      "params": {},
+      "category": "板块与概念"
+    },
+    "sector_plate_code": {
+      "params": {},
+      "category": "板块与概念"
+    },
+    "flow_sector_history": {
+      "params": {
+        "bkCode": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "资金流向"
+    },
+    "sector_member_list": {
+      "params": {
+        "bkCode": {
+          "required": true,
+          "type": "string"
+        },
+        "pageNo": {
+          "required": true,
+          "type": "integer"
+        },
+        "pageSize": {
+          "required": true,
+          "type": "integer"
+        }
+      },
+      "category": "板块与概念"
+    },
+    "anomaly_all_history": {
+      "params": {
+        "startDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        },
+        "endDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        },
+        "type": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "异动、人气与情绪"
+    },
+    "anomaly_stock_history": {
+      "params": {
+        "code": {
+          "required": true,
+          "type": "string"
+        },
+        "startDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        },
+        "endDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "category": "异动、人气与情绪"
+    },
+    "anomaly_popularity_rank": {
+      "params": {},
+      "category": "异动、人气与情绪"
+    },
+    "anomaly_emotion_cycle": {
+      "params": {},
+      "category": "异动、人气与情绪"
+    },
+    "risk_share_reduction": {
+      "params": {
+        "code": {
+          "required": false,
+          "type": "string"
+        },
+        "tradeDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        },
+        "type": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "风险预警"
+    },
+    "risk_unlock": {
+      "params": {
+        "code": {
+          "required": false,
+          "type": "string"
+        },
+        "tradeDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        },
+        "type": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "风险预警"
+    },
+    "risk_monitor": {
+      "params": {
+        "code": {
+          "required": false,
+          "type": "string"
+        },
+        "tradeDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        },
+        "type": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "风险预警"
+    },
+    "risk_serious_alert": {
+      "params": {
+        "code": {
+          "required": false,
+          "type": "string"
+        },
+        "tradeDate": {
+          "required": true,
+          "type": "string",
+          "format": "date"
+        },
+        "type": {
+          "required": true,
+          "type": "string"
+        }
+      },
+      "category": "风险预警"
+    }
+  }
+}

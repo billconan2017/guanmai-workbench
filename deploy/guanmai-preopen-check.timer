@@ -1,0 +1,8 @@
+[Unit]
+Description=Guanmai preopen-check trading day schedule
+[Timer]
+OnCalendar=Mon..Fri *-*-* 09:05:00 Asia/Shanghai
+Persistent=true
+AccuracySec=1s
+[Install]
+WantedBy=timers.target

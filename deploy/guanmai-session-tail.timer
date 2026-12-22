@@ -1,0 +1,11 @@
+[Unit]
+Description=Check candidate candles after each A-share trading session
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 11:31,34,38,44,54:15 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 15:01,04,08,14,21:15 Asia/Shanghai
+AccuracySec=1s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

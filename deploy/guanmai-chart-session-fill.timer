@@ -1,0 +1,11 @@
+[Unit]
+Description=Guanmai lunch and post-close chart-only gap repair
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 11:31:15 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 15:01:15 Asia/Shanghai
+AccuracySec=1s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

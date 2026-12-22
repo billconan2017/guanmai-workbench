@@ -1,0 +1,222 @@
+/* Quote strip and the two overview rows retain a single set of data readers. */
+.context-workbench[data-page=overview] .page-body:has(.overview-dashboard) {
+  display:grid;grid-template-columns:minmax(0,1.88fr) minmax(340px,1fr);gap:12px;
+  grid-template-areas:"indices indices" "wire wire" "industries industries" "history mood" "decisions positions";
+  align-items:start
+}
+.context-workbench[data-page=overview] .page-body>.overview-dashboard {display:contents}
+.context-workbench[data-page=overview] .page-body:has(.overview-dashboard)>.live-headlines {grid-area:wire}
+.context-workbench[data-page=overview] .page-body>.index-strip {grid-area:indices;gap:12px;margin:0}
+.context-workbench[data-page=overview] .page-body>.overview-tape {grid-area:industries;margin:0;gap:8px;padding:6px}
+.context-workbench[data-page=overview] .page-body>.session-history {grid-area:history;padding:14px 16px;margin:0}
+.context-workbench .overview-dashboard .mood-summary {grid-area:mood}
+.context-workbench .overview-dashboard .decision-summary {grid-area:decisions}
+.context-workbench .overview-dashboard .overview-positions {grid-area:positions}
+.context-workbench .index-strip .index-tile {
+  position:relative;min-width:0;min-height:86px;padding:12px 16px;
+  background:var(--surface);border-radius:var(--corner);font-size:14px;font-weight:600
+}
+.context-workbench .index-strip .index-tile b {font-size:22px;letter-spacing:.005em}
+.context-workbench .index-strip .index-tile em {margin-left:4px;font-weight:600}
+.context-workbench .index-strip .index-tile small {font-weight:400;color:var(--text-3)}
+.context-workbench .index-strip .volume-tile {
+  background:linear-gradient(108deg,var(--surface) 10%,color-mix(in srgb,var(--teal) 10%,var(--surface)));
+  border-color:color-mix(in srgb,var(--teal) 24%,var(--line))
+}
+.context-workbench .index-strip .volume-tile em {color:var(--text-2)}
+.context-workbench .index-strip .volume-tile:hover {border-color:var(--teal)}
+.context-workbench .index-strip .index-tile svg {height:auto;width:min(7.3vw,125px)}
+.context-workbench .index-strip .index-tile svg path:last-child {stroke-width:2}
+.context-workbench .overview-tape button {padding:6px 12px;background:transparent}
+.context-workbench .overview-tape .tape-row {border-radius:0;border-left:1px solid var(--line)}
+.context-workbench .overview-tape .tape-row strong {font-size:14px;font-weight:550}
+.context-workbench .overview-tape .tape-row b {font-size:16px}
+.context-workbench .overview-tape .tape-leader {background:var(--violet-soft);border:1px solid color-mix(in srgb,var(--violet) 22%,transparent)}
+.context-workbench .overview-tape button:is(:hover,:focus-visible,[aria-expanded=true]) {background:var(--accent-soft);border-color:var(--accent);border-radius:8px}
+.context-workbench :is(.overview-dashboard,.review-report-layout,.session-history) :is(.summary-title,.wb-panel-title) {
+  background:none;border:0;min-height:28px;gap:6px 12px;padding:0;margin-bottom:10px
+}
+.context-workbench :is(.overview-dashboard,.review-report-layout,.session-history) :is(.summary-title,.wb-panel-title)>h3,
+.context-workbench .review-board>.wb-panel-title h3 {
+  position:relative;font-size:16px;font-weight:650;line-height:1.35;padding-left:11px;color:var(--text)
+}
+.context-workbench :is(.overview-dashboard,.review-report-layout,.session-history) :is(.summary-title,.wb-panel-title)>h3::before,
+.context-workbench .review-board>.wb-panel-title h3::before {
+  position:absolute;content:"";inset:3px auto 3px 0;width:3px;border-radius:4px;background:var(--section-color)
+}
+.context-workbench :is(.overview-dashboard,.review-report-layout,.session-history) :is(.wb-panel-title,.summary-title)>span:not(.wb-inline) {
+  padding:0;color:var(--text-2);background:none;border:none;font-size:12px;font-weight:400
+}
+.context-workbench[data-page=overview] .history-grid {grid-template-columns:minmax(0,1.75fr) minmax(245px,1fr);gap:12px}
+.context-workbench[data-page=overview] .history-figures {border:1px solid var(--line-soft);border-radius:8px;overflow:hidden}
+.context-workbench[data-page=overview] .history-figures .wb-table {table-layout:fixed;min-width:0}
+.context-workbench[data-page=overview] .history-figures .wb-table :is(td,th) {height:44px;padding:6px;font-size:13px}
+.context-workbench[data-page=overview] .history-figures .wb-table th {background:var(--surface-2);font-size:12px}
+.context-workbench[data-page=overview] .history-figures .wb-table th:nth-child(3) {width:32%}
+.context-workbench[data-page=overview] .history-figures .wb-table td:nth-child(2) {color:var(--up)}
+.context-workbench[data-page=overview] .history-figures .wb-table td:nth-child(3) {color:var(--warn)}
+.context-workbench[data-page=overview] .history-figures .wb-table td:nth-child(4) {color:var(--down)}
+.context-workbench[data-page=overview] .history-legend {margin:0 0 4px;gap:16px}
+.context-workbench[data-page=overview] .history-plot {height:260px}
+.context-workbench .overview-dashboard .summary-card {padding:14px 16px}
+.context-workbench .overview-dashboard .mood-summary .summary-title {align-items:center}
+.context-workbench .overview-dashboard .mood-summary .summary-title .market-freshness {width:100%;justify-content:space-between}
+.context-workbench .overview-dashboard .mood-summary .mood-summary-breadth {padding:0}
+.context-workbench .overview-dashboard .mood-summary-verdict {justify-content:space-between;align-items:center}
+.context-workbench .overview-dashboard .mood-summary-verdict strong {font-size:19px;letter-spacing:.02em}
+.context-workbench .overview-dashboard .mood-summary-verdict span {font-weight:600}
+.context-workbench .overview-dashboard .breadth-track {height:10px;border-radius:4px;background:var(--surface-3);margin-block:12px}
+.context-workbench .overview-dashboard .breadth-legend {font-size:16px}
+.context-workbench .overview-dashboard .summary-market-stats {margin:8px 0 4px;display:flex;gap:0;border-top:1px solid var(--line-soft)}
+.context-workbench .overview-dashboard .summary-market-stats>div {display:flex;position:relative;align-items:start;flex-direction:column;border:none;gap:4px;flex:1;padding:12px 0 2px}
+.context-workbench .overview-dashboard .summary-market-stats>div:nth-child(2) {flex:1.35}
+.context-workbench .overview-dashboard .summary-market-stats dt {font-size:14px}
+.context-workbench .overview-dashboard .summary-market-stats dd {max-width:100%;border:0;background:none;border-radius:0;padding:0;font-size:21px}
+.context-workbench .overview-dashboard .summary-market-stats dd small {font-size:12px}
+.context-workbench .overview-dashboard .summary-market-stats dt small {position:absolute;left:0;bottom:-16px;font-size:12px;white-space:nowrap}
+.context-workbench .overview-dashboard .mood-summary>.summary-link {margin-top:18px}
+.context-workbench .overview-dashboard .summary-link {display:block;margin-left:auto;min-height:34px;padding:6px 0 0;font-size:14px}
+.context-workbench .overview-dashboard .summary-funnel {display:flex;gap:8px;margin-bottom:10px}
+.context-workbench .overview-dashboard .summary-funnel>div {flex:1;gap:4px 10px;flex-wrap:wrap;padding:6px 12px;border:0}
+.context-workbench .overview-dashboard .summary-funnel dd {font-size:20px}
+.context-workbench .overview-dashboard .decision-summary .summary-title:not(:first-child) {margin-bottom:4px;padding-block:6px}
+.context-workbench .overview-dashboard .decision-summary .summary-candidate {min-height:38px;padding:4px 8px;border-top:1px solid var(--line-soft);gap:16px}
+.context-workbench .overview-dashboard .summary-candidate span {color:var(--text-2)}
+.context-workbench .overview-dashboard .summary-candidate strong {font-weight:600}
+.context-workbench .overview-dashboard .overview-positions {
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--corner);
+  box-shadow:var(--card-shadow);gap:0;padding:0 16px;
+}
+.context-workbench .overview-positions .summary-card {
+  display:block;background:none;padding:10px 0;border:0;border-radius:0;box-shadow:none
+}
+.context-workbench .overview-positions .summary-card+.summary-card {border-top:1px solid var(--line-soft)}
+.context-workbench .overview-positions .equity-strip {display:flex;flex-wrap:wrap;gap:6px}
+.context-workbench .overview-positions .equity-strip strong {font-size:20px}
+.context-workbench .overview-positions .summary-title {align-items:center;flex-wrap:wrap}
+.context-workbench .overview-positions .summary-title h3 {white-space:nowrap}
+.context-workbench .overview-positions .wb-empty-state {background:var(--surface-2);border:0;border-radius:6px;padding:9px 12px}
+.context-workbench .overview-positions .wb-empty-state strong {color:var(--text-2);font-weight:500;font-size:14px}
+
+/* On the review page, keep the frozen list and the later preview in separate cards. */
+.context-workbench .review-report-layout {grid-template-columns:minmax(0,2.3fr) minmax(320px,1fr);gap:14px}
+.context-workbench .review-report-layout .review-board {grid-column:1/-1}
+.context-workbench .review-report-layout .daily-research {min-width:0;padding:16px}
+.context-workbench .review-report-layout .daily-research>.wb-panel-title>span {margin-left:auto}
+.context-workbench .review-report-layout .lens-market {gap:4px 16px;border-top:1px solid var(--line-soft);padding-top:8px}
+.context-workbench .review-report-layout .lens-market>button {font-size:14px;min-height:34px}
+.context-workbench .review-report-layout .study-shortcuts {margin:0;gap:4px 18px}
+.context-workbench .review-report-layout .lens-tabs {gap:10px;margin:10px 0 16px}
+.context-workbench .review-report-layout .lens-tabs button {padding:12px 14px;min-width:0;gap:5px;text-align:left;border:1px solid var(--line);background:var(--surface-2)}
+.context-workbench .review-report-layout .lens-tabs button[aria-pressed=true] {border-color:var(--tab-tone,var(--accent));background:color-mix(in srgb,var(--tab-tone,var(--accent)) 8%,var(--surface));box-shadow:inset 0 3px var(--tab-tone,var(--accent))}
+.context-workbench .review-report-layout .lens-tabs strong {color:var(--tab-tone,var(--accent));font-size:23px}
+.context-workbench .review-report-layout .lens-tabs span {color:var(--text);font-weight:550;font-size:14px}
+.context-workbench .review-report-layout .lens-tabs small {font-size:13px}
+.context-workbench .review-report-layout .lens-caption {font-size:13px;margin:12px 0;gap:4px 12px}
+.context-workbench .review-report-layout .lens-item {min-height:46px}
+.context-workbench .review-report-layout .lens-item:nth-child(even) {background:var(--stripe)}
+.context-workbench .review-report-layout .lens-item:hover {background:var(--accent-soft)}
+.context-workbench .review-report-layout .lens-proof,.context-workbench .review-report-layout .lens-code {font-size:14px}
+.context-workbench .review-report-layout .lens-proof b {min-width:72px;text-align:center;font-size:13px}
+.context-workbench .review-report-layout .lens-proof span {padding-left:12px}
+.context-workbench .review-report-layout .lens-proof small {font-size:13px}
+.context-workbench .review-report-layout .wb-pager {margin-top:12px;font-size:13px}
+.context-workbench .review-companion .wb-panel {padding:12px 14px;min-width:0}
+.context-workbench .review-companion .review-breadth {--section-color:var(--info)}
+.context-workbench .review-companion .review-mood-link {color:var(--accent);width:auto}
+.review-breadth-values {display:grid;grid-template-columns:114px minmax(0,1fr);align-items:center;gap:20px}
+.breadth-dial {
+  width:114px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;
+  background:conic-gradient(var(--up) 0 var(--rise-end),var(--line) var(--rise-end) var(--fall-start),var(--down) var(--fall-start))
+}
+.breadth-dial>div {display:grid;place-content:center;gap:2px;width:calc(100% - 22px);aspect-ratio:1;border-radius:50%;text-align:center;background:var(--surface)}
+.breadth-dial strong {color:var(--text);font-size:21px}
+.breadth-dial small {color:var(--text-2);font-size:12px}
+.review-breadth-values dl {margin:0}
+.review-breadth-values dl div {display:flex;justify-content:space-between;border-bottom:1px solid var(--line-soft);padding:6px 0;gap:8px}
+.review-breadth-values dl div:last-child {border:0}
+.review-breadth-values dt {font-size:13px;color:var(--text-2)}
+.review-breadth-values dd {margin:0;font-size:15px;font-weight:650}
+.context-workbench .review-notebook .wb-muted {margin:0}
+.context-workbench .review-notebook textarea {width:100%;min-height:76px}
+.context-workbench .review-companion .blogger-toolbar {gap:6px}
+.context-workbench .review-companion .blogger-summary li {min-height:35px}
+.context-workbench .review-companion .blogger-count {position:relative;line-height:1.45;overflow-wrap:anywhere;padding-right:34px;max-width:100%;min-width:0;font-size:12px;word-break:keep-all;text-wrap:balance}
+.context-workbench .review-report-layout .review-board .review-linked {grid-template-columns:minmax(270px,1fr) minmax(0,3fr);gap:16px}
+.context-workbench .review-report-layout .review-list>button {background:transparent;border-color:var(--line-soft);padding:10px 12px}
+.context-workbench .review-report-layout .review-list>button.active {background:var(--accent-soft)}
+.context-workbench .review-report-layout .review-list>button:hover {border-color:var(--accent)}
+@media(max-width:1280px){
+  .context-workbench .index-strip .index-tile {padding:10px 12px;min-height:76px}
+  .context-workbench .index-strip .index-tile b {font-size:20px}
+  .context-workbench[data-page=overview] .history-grid {grid-template-columns:minmax(0,1.4fr) minmax(210px,1fr);gap:8px}
+  .context-workbench .overview-dashboard .summary-funnel>div {padding:6px 8px}
+  .context-workbench .review-report-layout {grid-template-columns:minmax(0,2.1fr) minmax(292px,1fr)}
+}
+@media(max-width:1120px){
+  .context-workbench .index-strip .volume-tile b {white-space:normal;display:flex;flex-wrap:wrap;align-items:center;gap:2px}
+  .context-workbench .index-strip .volume-tile small {display:block;margin-left:0}
+  .context-workbench .index-strip .index-tile:not(.volume-tile) {grid-template-rows:auto auto auto}
+  .context-workbench .index-strip .index-tile svg {display:block;grid-column:1;grid-row:3;width:100%;height:30px}
+  .context-workbench .index-strip .index-tile svg path:last-child {stroke-width:1.8}
+  .context-workbench .index-strip .volume-tile em {white-space:nowrap}
+
+  .context-workbench .review-report-layout {grid-template-columns:minmax(0,1fr)}
+  .context-workbench .review-companion {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .context-workbench[data-page=overview] .page-body:has(.overview-dashboard) {grid-template-columns:minmax(0,1.55fr) minmax(306px,1fr)}
+  .context-workbench[data-page=overview] .history-grid {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:900px){
+  .context-workbench[data-page=overview] .page-body:has(.overview-dashboard) {
+    grid-template-columns:minmax(0,1fr);grid-template-areas:"indices" "wire" "industries" "mood" "decisions" "positions" "history";gap:10px
+  }
+  .context-workbench[data-page=overview] .page-body>.index-strip {gap:8px}
+  .context-workbench .overview-tape .tape-row {background:var(--surface-2);border:0;border-radius:6px}
+  .context-workbench .review-report-layout .review-board .review-linked {grid-template-columns:minmax(0,1fr)}
+  .context-workbench .review-report-layout .lens-tabs {gap:8px}
+}
+@media(max-width:700px){
+  .context-workbench .review-companion {grid-template-columns:minmax(0,1fr)}
+  .context-workbench .overview-dashboard .summary-card {padding:12px}
+  .context-workbench .overview-positions .summary-card {padding:10px 0}
+  .context-workbench .index-strip .index-tile {min-height:70px;padding:8px 10px;gap:2px}
+  .context-workbench .index-strip .index-tile b {font-size:17px}
+  .context-workbench .index-strip .index-tile em {font-size:12px}
+  .context-workbench .index-strip .index-tile small {font-size:12px}
+  .context-workbench .overview-tape button {padding:6px 8px}
+  .context-workbench .overview-tape .tape-row b {font-size:14px}
+  .context-workbench .overview-dashboard .summary-market-stats {margin-top:10px}
+  .context-workbench .overview-dashboard .summary-market-stats dd {font-size:18px}
+  .context-workbench .overview-dashboard .summary-market-stats dt small {font-size:12px}
+  .context-workbench .overview-dashboard .summary-funnel {gap:5px}
+  .context-workbench .overview-dashboard .summary-funnel>div {display:grid;padding:5px;justify-content:center;text-align:center;gap:2px}
+  .context-workbench .overview-dashboard .summary-funnel dt {font-size:12px}
+  .context-workbench .review-report-layout .daily-research {padding:12px}
+  .context-workbench .review-report-layout .lens-tabs button {padding:9px}
+  .context-workbench .review-report-layout .lens-tabs strong {font-size:19px}
+  .context-workbench .review-report-layout .lens-tabs small {font-size:12px}
+  .context-workbench .review-report-layout .lens-market,.context-workbench .review-report-layout .study-shortcuts {gap:3px 12px}
+  .context-workbench .review-report-layout .lens-market>button {font-size:13px}
+  .context-workbench .review-report-layout .lens-proof span {padding:0}
+  .context-workbench .review-report-layout .lens-proof b {min-width:0;padding:3px 6px}
+}
+.context-workbench .overview-dashboard .mood-summary .summary-title {flex-wrap:wrap}
+.context-workbench .overview-dashboard .mood-summary .summary-title h3 {white-space:nowrap}
+.context-workbench .overview-dashboard .overview-positions .summary-title {margin-bottom:6px}
+.context-workbench .review-companion .blogger-count .help-tip {position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0}
+.context-workbench .review-companion .blogger-count .help-tip>button {width:32px}
+.context-workbench .review-companion .blogger-toolbar {display:grid;grid-template-columns:minmax(0,1fr);justify-items:start}
+.context-workbench .review-companion .blogger-toolbar .wb-mode {max-width:100%}
+@media(max-width:720px) {
+  .context-workbench .overview-dashboard .mood-summary .summary-title .market-freshness {margin:0}
+  .context-workbench .index-strip .volume-tile b {display:flex;flex-wrap:wrap;align-items:center;gap:2px 5px}
+  .context-workbench .index-strip .volume-tile em {margin:0}
+  .context-workbench .index-strip .volume-tile {min-height:70px}
+  .context-workbench .overview-dashboard .mood-summary .summary-title {gap:2px}
+  .context-workbench .overview-dashboard .mood-summary .summary-title .market-freshness {width:auto;flex:1 1 210px;justify-content:end;gap:4px}
+  .context-workbench .overview-dashboard .mood-summary .summary-title .market-freshness :is(.mf-state,.mf-gaps summary) {font-size:12px}
+
+  .context-workbench .review-report-layout .daily-research>.wb-panel-title {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px}
+  .context-workbench .review-report-layout .daily-research>.wb-panel-title>span {grid-row:2;grid-column:1;margin:0}
+  .context-workbench .review-report-layout .daily-research>.wb-panel-title>button {grid-column:2;grid-row:1/3}
+}

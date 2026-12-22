@@ -1,0 +1,9 @@
+[Unit]
+Description=交易日午后行情断流与真实上游恢复验收
+[Timer]
+OnCalendar=Mon..Fri *-*-* 13:06:00 Asia/Shanghai
+Unit=guanmai-data-acceptance@drill.service
+AccuracySec=1s
+Persistent=false
+[Install]
+WantedBy=timers.target

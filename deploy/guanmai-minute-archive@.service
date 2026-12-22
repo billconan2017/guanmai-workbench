@@ -1,0 +1,13 @@
+[Unit]
+Description=Guanmai historical native-minute repair (%i)
+After=guanmai-workbench.service
+[Service]
+Type=oneshot
+WorkingDirectory=%h/guanmai-workbench
+EnvironmentFile=-%h/.config/guanmai/runtime.env
+ExecStart="%h/guanmai-workbench/.venv/bin/python" "%h/guanmai-workbench/scripts/restore_minute_archive.py" %i --days 2026-12-08 2026-12-09 --launch-day 2026-12-11 --retire-timer
+TimeoutStartSec=infinity
+KillSignal=SIGTERM
+SendSIGKILL=no
+UMask=0077
+Nice=8

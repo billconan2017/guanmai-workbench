@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the requested full catalog review after Friday's trading, on Saturday afternoon
+
+[Timer]
+OnCalendar=2026-12-12 16:10:00 Asia/Shanghai
+Persistent=true
+AccuracySec=1s
+Unit=guanmai-catalog-review.service
+
+[Install]
+WantedBy=timers.target

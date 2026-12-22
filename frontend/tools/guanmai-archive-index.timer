@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh the Guanmai frontend archive-date index
+
+[Timer]
+OnStartupSec=30s
+OnUnitInactiveSec=60s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target
