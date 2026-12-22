@@ -1,5 +1,5 @@
 [Unit]
-Description=Refresh NAS snapshots each minute
+Description=Refresh financial news and trending topics every minute
 
 [Timer]
 OnCalendar=*-*-* *:*:02 Asia/Shanghai

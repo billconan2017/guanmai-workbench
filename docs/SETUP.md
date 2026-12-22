@@ -18,12 +18,12 @@ npm --version
 | 本机位置 | 目的 |
 | --- | --- |
 | ~/.config/guanmai/runtime.env | [主配置模板](../deploy/runtime.env.example)，含量脉凭证、可选行情服务、端口 |
-| ~/.config/guanmai/nas-news.env | [NAS 模板](../deploy/nas-news.env.example)，含两个 HTTPS 地址和两个独立密钥 |
+| ~/.config/guanmai/nas-news.env | [资讯服务配置模板](../deploy/nas-news.env.example)，含两个 HTTPS 地址和两个独立密钥 |
 | ~/.config/guanmai/fuyao.env | 可选同花顺参考数据，通过 HITHINK_FINANCE_API_KEY 提供凭证 |
 | ~/.local/share/guanmai/postgres | 默认的本地 PostgreSQL 集群和专用 socket |
 | ~/.local/share/guanmai/warehouse | 本地行情、日线、分类、分钟与衍生档案 |
 | ~/.local/share/guanmai/research | 影子研究账本和独立统计 |
-| frontend/dist/assets | 编译资产与 NAS 生成的可读快照，整个 dist 目录不提交 |
+| frontend/dist/assets | 前端构建产物和新闻采集器生成的快照，整个 dist 目录不提交 |
 | data/research | 可选离线报告和衍生文件，不提交 |
 
 主配置由 deploy/serve.py 加载。修改配置后重启对应进程。独立命令和 systemd 任务各自读取配置，运行前应核对配置文件和环境变量是否与目的数据库相符。
@@ -64,9 +64,9 @@ journalctl --user -u guanmai-workbench.service -n 40 --no-pager
 
 其他 service 和 timer 为按需选用的工具模板。请逐个审阅，尤其是补历史、批量请求、修复、模型实验和迁移类任务。不要整目录启动。关闭工作台页面不会停掉后台任务。
 
-## 4. 自建 NAS 实时要闻
+## 4. 接入自建财经快讯和热榜
 
-这是一套客户端接入代码。使用者需要自己提供兼容的财经和热榜服务。地址使用 HTTPS 源站，带上实际端口，不带路径、查询参数、账号或口令。采集器通过 X-API-Key 请求头分别使用 FINANCE_TOKEN、HOT_TOKEN。
+工作台通过 HTTPS 接口读取新闻。可以在运行 Docker 的主机上部署 [Sunrain News](https://github.com/billconan2017/sunrain-news)，也可以接入提供下列接口的兼容服务。地址使用 HTTPS 源站，带上实际端口，不带路径、查询参数、账号或口令。采集器通过 X-API-Key 请求头分别使用 FINANCE_TOKEN、HOT_TOKEN。
 
 | 地址变量 | 请求 | 内容 |
 | --- | --- | --- |
@@ -74,7 +74,7 @@ journalctl --user -u guanmai-workbench.service -n 40 --no-pager
 | FINANCE_BASE | GET /api_ywjh_news_dc/?date=YYYY-MM-DD | 东方财富自然日归档，保留内容标识和收件时间 |
 | HOT_BASE | GET /v1/boards?limit=8 | 全网热榜，每榜请求最多 8 条 |
 
-返回体的最小样例在 [NAS 测试](../backend/tests/test_nas_news.py)。旧日归档的兼容目录名可能含 youzi，请同时检查 provider 和 src_chain。实时快讯只读 NAS 快照，日归档和公告核验按各自规则处理。
+返回体的最小样例在 [采集器测试用例](../backend/tests/test_nas_news.py)。旧日归档的兼容目录名可能含 youzi，请同时检查 provider 和 src_chain。实时快讯只读本地新闻快照，日归档和公告核验按各自规则处理。
 
 ~~~bash
 cfg="$HOME/.config/guanmai/nas-news.env"

@@ -1,5 +1,5 @@
 [Unit]
-Description=Guanmai NAS finance and hot boards
+Description=Guanmai financial news and trending topics
 
 [Service]
 Type=oneshot

@@ -1,4 +1,4 @@
-"""NAS news collector. Only dated Eastmoney receipts enter the daily archive."""
+"""Financial news and trending topics collector. Only dated Eastmoney receipts enter the daily archive."""
 import json
 import os
 import tempfile

@@ -3,7 +3,7 @@
     <div class="wb-panel-title">
       <div>
         <h3>要闻资讯 <small v-if="data?.count">最近 {{ data.count }} 条</small></h3>
-        <span>{{ data?.provider==='nas_finance' ? '自建 NAS · 东方财富' : data?.ok ? '柚子 · 东方财富' : '东方财富' }} · {{ data?.stale ? '更新滞后' : '本地归档' }} · {{ data?.fetched_at?.replace('T',' ').slice(0,19) || day }}</span>
+        <span>{{ data?.provider==='nas_finance' ? '自建资讯 · 东方财富' : data?.ok ? '柚子 · 东方财富' : '东方财富' }} · {{ data?.stale ? '更新滞后' : '本地归档' }} · {{ data?.fetched_at?.replace('T',' ').slice(0,19) || day }}</span>
       </div>
       <div class="nw-tools">
         <label class="nw-date">日期 <input type="date" :max="today" :value="day" @change="chooseDay" aria-label="要闻日期" /></label>
